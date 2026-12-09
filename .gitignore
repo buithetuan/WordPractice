@@ -1,20 +1,28 @@
+# Biến môi trường chứa bí mật: không commit
 .env
-.env.example
-**/.env.local
-**/.env.example
-*.log
+.env.local
+.env.*.local
 
-backend/target/
-frontend/.next/
-frontend/node_modules/
-ai-service/.venv/
-ai-service/__pycache__/
+# Tài liệu học tải từ Google Drive (Ielts2026): chỉ để dùng cục bộ
+materials/
 
-database/postgres/data/
+# Ghi âm Speaking và ảnh đề Writing của bạn: dữ liệu cá nhân, không commit
+data/
 
-srs
-docs
-SRS_INDEX.md
-AGENT_INIT_PROMPT.md
-frontend/AGENTS.md
-frontend/CLAUDE.md
+# Phụ thuộc và kết quả build
+node_modules/
+.next/
+target/
+.venv/
+__pycache__/
+*.pyc
+
+# IDE / hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Cache của TypeScript (tsc --incremental)
+*.tsbuildinfo

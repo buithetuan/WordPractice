@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .home { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .greet { color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+
+  /* Khối "Hôm nay": tờ giấy mực xanh, danh sách việc */
+  .today { background: var(--ink); color: var(--paper); border-radius: var(--r-xl); padding: 32px 32px 28px; }
+  .today h1 { font-size: 2.5rem; letter-spacing: -.03em; }
+  .today .sub { margin-top: 8px; color: rgba(245, 240, 227, .7); }
+  .todo { margin-top: 28px; display: grid; gap: 10px; }
+  .todo li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
+  .todo li.first { background: var(--paper); color: var(--ink); }
+  .todo .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(245, 240, 227, .45); }
+  .todo li.first .box { border-color: var(--ink); }
+  .todo b { display: block; font-size: 1.0625rem; }
+  .todo span { font-size: .875rem; opacity: .75; }
+  .todo .btn-line { background: transparent; color: var(--paper); border-color: rgba(245, 240, 227, .35); }
+
+  /* Chuỗi ngày */
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 18px; }
+  .day { display: grid; justify-items: center; gap: 6px; font-size: .75rem; color: var(--muted); font-weight: 600; }
+  .day i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #EEE7D6; color: var(--muted); font-style: normal; }
+  .day.done i { background: var(--ink-2); color: #fff; }
+  .day.is-today i { background: var(--marker); color: var(--ink); box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--marker); }
+  .day.is-today { color: var(--ink); }
+  .streak-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .streak-big strong { white-space: nowrap; font-size: 2.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+
+  /* Độ chính xác Reading */
+  .acc { display: grid; gap: 12px; margin-top: 16px; }
+  .acc li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; align-items: center; gap: 12px; font-size: .875rem; }
+  .acc .bar { height: 10px; }
+  .acc .low > span { background: var(--pen); }
+  .side { display: grid; gap: 24px; }
+
+  /* Sáu mảng */
+  .skills-head { display: flex; align-items: baseline; gap: 12px; margin: 40px 0 16px; }
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--sheet); overflow: hidden; }
+  .skill { display: grid; gap: 12px; padding: 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .skill:nth-child(3n) { border-right: 0; }
+  .skill:nth-child(n+4) { border-bottom: 0; }
+  .skill-top { display: flex; align-items: center; gap: 12px; }
+  .skill-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ink-soft); color: var(--ink); }
+  .skill h3 { font-size: 1.125rem; }
+  .skill .frac { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .skill .next { font-size: .875rem; color: var(--muted); }
+  .skill .next b { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .home { grid-template-columns: 1fr; }
+    .today { padding: 24px 20px; border-radius: 24px; }
+    .today h1 { font-size: 1.875rem; }
+    .todo li { grid-template-columns: 24px minmax(0, 1fr); padding: 14px; }
+    .todo li .btn { grid-column: 2; justify-self: start; }
+    .skills { grid-template-columns: 1fr; }
+    .skill { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 18px; }
+    .skill:last-child { border-bottom: 0 !important; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="home"></div>
+
+<main class="page">
+  <div class="home">
+    <section class="today" aria-labelledby="today-h">
+      <p class="sub" style="margin:0 0 8px">Thứ Tư, 9 tháng 12</p>
+      <h1 id="today-h">Hôm nay còn 3 việc</h1>
+      <p class="sub">Khoảng 35 phút nếu làm hết.</p>
+      <ul class="todo">
+        <li class="first">
+          <span class="box"></span>
+          <div><b>Ôn 24 thẻ đến hạn</b><span>Environment, Technology và từ vựng bài Smart Machines</span></div>
+          <a class="btn btn-primary btn-sm" href="11-on-tap.html">Ôn ngay</a>
+        </li>
+        <li>
+          <span class="box"></span>
+          <div><b>Làm tiếp bài đọc Smart Machines in the Classroom</b><span>Reading T/F/NG, đang ở câu 4 trên 10</span></div>
+          <a class="btn btn-line btn-sm" href="05-reading-lam-bai.html">Làm tiếp</a>
+        </li>
+        <li>
+          <span class="box"></span>
+          <div><b>Học bài 2.1 Mệnh đề quan hệ rút gọn</b><span>Ngữ pháp, bài kế tiếp trong lộ trình</span></div>
+          <a class="btn btn-line btn-sm" href="02-lo-trinh.html">Bắt đầu</a>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="side">
+      <section class="sheet sheet-pad" aria-labelledby="streak-h">
+        <h2 id="streak-h" class="sr-only">Chuỗi ngày học</h2>
+        <div class="streak-big"><strong>12 ngày</strong><span class="muted">học liên tiếp, kỷ lục 19</span></div>
+        <div class="week">
+          <div class="day done"><i><b data-ic="check" class="ic-sm"></b></i>T2</div>
+          <div class="day done"><i><b data-ic="check" class="ic-sm"></b></i>T3</div>
+          <div class="day is-today"><i>9</i>T4</div>
+          <div class="day"><i>10</i>T5</div>
+          <div class="day"><i>11</i>T6</div>
+          <div class="day"><i>12</i>T7</div>
+          <div class="day"><i>13</i>CN</div>
+        </div>
+      </section>
+
+      <section class="sheet sheet-pad" aria-labelledby="acc-h">
+        <div class="row"><h2 id="acc-h" style="font-size:1.125rem">Reading theo dạng câu</h2><span class="spacer"></span><span class="xs muted">30 ngày qua</span></div>
+        <ul class="acc">
+          <li><span>T/F/NG</span><div class="bar"><span style="width:78%"></span></div><b class="num">78%</b></li>
+          <li><span>Điền từ</span><div class="bar"><span style="width:64%"></span></div><b class="num">64%</b></li>
+          <li><span>Trắc nghiệm</span><div class="bar low"><span style="width:48%"></span></div><b class="num">48%</b></li>
+          <li><span>Nối thông tin</span><div class="bar"><span style="width:70%"></span></div><b class="num">70%</b></li>
+        </ul>
+        <p class="small muted" style="margin-top:14px">Trắc nghiệm đang yếu nhất. Nên làm thêm 2 bài MCQ tuần này.</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="skills-head"><h2>Lộ trình</h2><span class="muted small">Bài đã xong trên tổng số bài</span></div>
+  <div class="skills">
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="book"></i></span><h3>Từ vựng</h3><span class="frac">14/46</span></div>
+      <div class="bar"><span style="width:30%"></span></div>
+      <p class="next">Tiếp theo: <b>Technology, bài 3</b></p>
+    </a>
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="grammar"></i></span><h3>Ngữ pháp</h3><span class="frac">3/12</span></div>
+      <div class="bar"><span style="width:25%"></span></div>
+      <p class="next">Tiếp theo: <b>2.1 Mệnh đề quan hệ rút gọn</b></p>
+    </a>
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="reading"></i></span><h3>Reading</h3><span class="frac">9/95</span></div>
+      <div class="bar"><span style="width:9%"></span></div>
+      <p class="next">Đang làm: <b>Smart Machines in the Classroom</b></p>
+    </a>
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="writing"></i></span><h3>Writing</h3><span class="frac">5/35</span></div>
+      <div class="bar"><span style="width:14%"></span></div>
+      <p class="next">Band gần nhất <b>6.0</b>. Tiếp theo: <b>Process, bài 3</b></p>
+    </a>
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="listening"></i></span><h3>Listening</h3><span class="frac">2/22</span></div>
+      <div class="bar"><span style="width:9%"></span></div>
+      <p class="next">Tiếp theo: <b>Audio 3</b>. 12 bài chưa có audio</p>
+    </a>
+    <a class="skill" href="02-lo-trinh.html">
+      <div class="skill-top"><span class="skill-ic"><i data-ic="mic"></i></span><h3>Speaking</h3><span class="frac">1/3</span></div>
+      <div class="bar"><span style="width:33%"></span></div>
+      <p class="next">Tiếp theo: <b>Erikson's 8 Stages</b></p>
+    </a>
+  </div>
+</main>
+
+<div data-tabbar="home"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

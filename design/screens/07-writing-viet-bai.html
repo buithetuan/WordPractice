@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Task 2 — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 400px minmax(0, 1fr); }
+  .aside { overflow: auto; padding: 28px 24px 32px; border-right: 1px solid var(--line); display: grid; gap: 20px; align-content: start; }
+  .prompt { padding: 22px; border-radius: var(--r-lg); background: var(--ink); color: var(--paper); }
+  .prompt .kind { font-size: .8125rem; color: rgba(245, 240, 227, .7); font-weight: 600; }
+  .prompt p { margin-top: 10px; font-family: var(--font-read); font-size: 1.125rem; line-height: 1.6; }
+  .prompt .req { margin-top: 14px; font-size: .8125rem; color: rgba(245, 240, 227, .7); }
+
+  .outline h2 { font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .outline .src { font-size: .8125rem; color: var(--muted); margin-top: 4px; }
+  .ol { margin-top: 12px; display: grid; gap: 8px; }
+  .ol li { padding: 12px 14px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--line); font-size: .875rem; line-height: 1.5; }
+  .ol li b { display: block; font-size: .8125rem; color: var(--ink-2); margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips .tag { background: var(--sheet); border: 1px solid var(--line-strong); }
+
+  .editor { display: flex; flex-direction: column; min-height: 0; background: var(--sheet); }
+  .tool { display: flex; align-items: center; gap: 16px; padding: 12px 32px; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+  .wc { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+  .wc .bar { width: 120px; }
+  .paper { flex: 1; overflow: auto; }
+  .paper-in { max-width: 72ch; margin: 0 auto; padding: 40px 48px 64px; font-family: var(--font-read); font-size: 1.125rem; line-height: 1.85; }
+  .paper-in p + p { margin-top: 1.1em; }
+  .caret { display: inline-block; width: 2px; height: 1.2em; background: var(--ink); vertical-align: -3px; margin-left: 1px; }
+  .placeholder { color: #B5AA93; }
+
+  @media (max-width: 760px) {
+    body { height: auto; overflow: visible; }
+    .split { display: block; }
+    .aside { border-right: 0; padding: 16px; }
+    .outline { display: none; }
+    .tool { padding: 10px 16px; flex-wrap: wrap; }
+    .paper-in { padding: 20px 16px 40px; font-size: 1.0625rem; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="02-lo-trinh.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Task 2: Agree or disagree</b><span>Chủ đề Environment, đề gợi ý số 4</span></div>
+  <span class="timer"><i data-ic="clock" class="ic-sm"></i>28:10</span>
+  <button class="btn btn-primary btn-sm"><i data-ic="sparkle" class="ic-sm"></i>Nộp để chấm</button>
+</header>
+
+<div class="split">
+  <aside class="aside">
+    <section class="prompt">
+      <span class="kind">Đề bài</span>
+      <p>The proliferation of disposable electronic devices (earbuds, cheap phones) is a negative development for the environment. To what extent do you agree?</p>
+      <p class="req">Viết ít nhất 250 từ trong 40 phút.</p>
+    </section>
+
+    <section class="outline" aria-labelledby="ol-h">
+      <h2 id="ol-h"><i data-ic="route" class="ic-sm"></i>Dàn ý gợi ý</h2>
+      <p class="src">Từ ngân hàng ý tưởng Environment, nhánh Effects. Cách viết 100% đồng ý.</p>
+      <ol class="ol">
+        <li><b>Mở bài</b>Paraphrase đề, nêu rõ hoàn toàn đồng ý.</li>
+        <li><b>Thân bài 1</b>Rác thải điện tử tăng nhanh → chất độc (chì, thuỷ ngân) ngấm vào đất và nước → hệ sinh thái bị hại. Ví dụ: bãi rác Agbogbloshie, Ghana.</li>
+        <li><b>Thân bài 2</b>Nhu cầu thiết bị dùng một lần → khai thác kim loại hiếm nhiều hơn → cạn kiệt tài nguyên, môi trường xuống cấp.</li>
+        <li><b>Kết bài</b>Nhắc lại quan điểm, gợi ý giải pháp tái chế.</li>
+      </ol>
+      <div class="chips">
+        <span class="tag">proliferation</span><span class="tag">e-waste</span><span class="tag">leach into</span><span class="tag">depletion</span><span class="tag">environmental degradation</span>
+      </div>
+    </section>
+  </aside>
+
+  <section class="editor" aria-label="Bài viết">
+    <div class="tool">
+      <span class="wc num">214 từ <div class="bar"><span style="width:86%"></span></div><span class="muted">/ 250</span></span>
+      <span class="spacer"></span>
+      <span class="hide-m">Đã lưu lúc 21:04</span>
+      <button class="btn btn-line btn-sm">Ẩn đồng hồ</button>
+    </div>
+    <div class="paper">
+      <div class="paper-in">
+        <p>Nowadays, cheap electronic devices such as earbuds and phones is becoming more popular. Many people buy them and throw them away after a short time. I completely agree that this trend is a negative development for the environment, because it create a lot of electronic waste and wastes natural resources.</p>
+        <p>Firstly, disposable devices make the problem of e-waste more serious. When they are thrown away, the toxic substances inside them like lead and mercury can leak into soil and water. For example, in Ghana, the Agbogbloshie dump receives thousands tons of old electronics every year, and the people living there suffer from very bad health problems. As a result, the ecosystems around these areas are damaged for a long time.</p>
+        <p>Secondly, the growing demand for these devices accelerate the depletion of natural resources. Every phone needs rare metals such as cobalt and lithium, which are mined<span class="caret"></span></p>
+        <p class="placeholder">Viết tiếp kết bài…</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

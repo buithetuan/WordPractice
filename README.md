@@ -1,66 +1,65 @@
-# Vocabulary Learning Platform --- Project Specification
+# WordPractice
 
-Bộ tài liệu này là source of truth cho Lab trước khi thương mại hóa.
+Vở học IELTS cá nhân: lộ trình từ vựng theo chủ đề, học thẻ, bài luyện và ôn tập theo lịch FSRS; luyện Speaking theo bộ đề dự đoán với câu mẫu của bạn; viết bài Writing và nhờ AI (Gemini) chấm theo band descriptors. Nội dung đọc từ kho học liệu Ielts2026 trên máy.
 
-## Quy tắc đọc tài liệu
+- `backend/`: Spring Boot 3.5, Java 21, Flyway, PostgreSQL. Cổng 8081.
+- `frontend/`: Next.js 16, React 19. Cổng 3000, chuyển `/api/*` sang backend.
+- `docs/`: đặc tả sản phẩm (`PRODUCT_SPEC.md`) và thiết kế CSDL (`DATABASE.md`).
+- `design/`: mockup giao diện.
+- `materials/Ielts2026/`: học liệu, không commit.
 
-1.  Đọc `AGENT_INIT_PROMPT.md`.
-2.  Đọc `docs/ARCHITECTURE.md`, `docs/TECH_STACK.md`,
-    `docs/PROJECT_RULES.md`, `docs/DATABASE_DESIGN.md`.
-3.  Xác định phase/chức năng đang làm.
-4.  Đọc SRS tương ứng trước khi sửa code.
-5.  Không tự thay đổi architecture, công nghệ, schema contract hoặc rule
-    đã chốt.
-6.  Nếu SRS và code khác nhau, dừng và báo khác biệt trước khi tự ý sửa.
+## Chuẩn bị
 
-## Database contract
+1. PostgreSQL 17 với DB `vocab_learning`.
+2. Chép `.env.example` thành `.env` ở thư mục gốc rồi điền:
+   - `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
+   - `OWNER_EMAIL`, `OWNER_PASSWORD`, `OWNER_NAME`: tài khoản đăng nhập duy nhất. Backend tạo hoặc cập nhật tài khoản này mỗi lần khởi động.
+   - `MATERIALS_ROOT` nếu học liệu không nằm ở `materials/Ielts2026`.
+   - `GEMINI_API_KEY`, `GEMINI_MODEL`: khoá và model Gemini để chấm Writing, Speaking và viết câu mẫu. Thiếu khoá thì bài vẫn được lưu, chỉ chưa chấm.
+   - `DATA_DIR` nếu muốn để ghi âm và ảnh đề ngoài thư mục `data/` (mặc định `../data` tính từ `backend/`).
+3. Java 21, Maven, Node 22 trở lên.
 
-Thiết kế dữ liệu Lab được tóm tắt tại `docs/DATABASE_DESIGN.md`.
-Các migration Flyway đầu tiên phải bám theo contract này trừ khi SRS
-được cập nhật trước.
+`.env` chứa mật khẩu và khoá API nên đã nằm trong `.gitignore`. Không commit file này. Thư mục `data/` (ghi âm, ảnh đề Task 1) cũng không commit.
 
-## Phase
+## Chạy
 
--   Phase 01: Foundation (hoàn thành)
--   Phase 02: Vocabulary & Smart Import (đang hoàn thiện và xác minh cục bộ)
--   Phase 03: Learning Core
--   Phase 04: AI Personalization
--   Phase 05: Platform / Production Readiness
+Backend (lần đầu Flyway tự dựng schema):
 
-## Chạy môi trường Lab
+```powershell
+cd backend; mvn spring-boot:run
+```
 
-Yêu cầu: Java 21, Maven, Node.js 20.9 trở lên và Python 3.10 trở lên.
+Frontend:
 
-1. Tạo `.env` từ `.env.example`, sau đó điền thông tin PostgreSQL của
-   server. Không commit `.env`.
-2. Chạy backend trong `backend/` bằng `mvn spring-boot:run`. Flyway tự
-   áp dụng migration khi khởi động. Health check: `http://localhost:8081/api/health`.
-3. Chạy frontend trong `frontend/`: sao chép `.env.example` thành
-   `.env.local`, chạy `npm install`, rồi `npm run dev`. Mở
-   `http://localhost:3000`; trang hiển thị kết quả gọi health endpoint
-   của backend. Nếu đổi cổng/backend host, cập nhật `BACKEND_URL`.
-4. Chạy AI service trong `ai-service/`: tạo môi trường ảo Python, cài
-   `pip install -r requirements.txt`, rồi chạy
-   `python -m src.main`. Health check: `http://localhost:8000/health`.
+```powershell
+cd frontend; npm install; npm run dev
+```
 
-Phase 02 hiện dùng provider enrichment giả lập có kết quả xác định, không
-gọi Cambridge, OpenAI hoặc Gemini. Có thể chạy luồng vocabulary/import mà
-không cần API key. Muốn thử enrichment thì bật AI service ở bước 4.
-Backend profile `local` tạo identity Lab từ `LAB_USER_ID` và
-`LAB_USER_EMAIL`; xác thực người dùng thật và phân quyền quản trị sẽ được
-thay bằng luồng platform ở Phase 05. Không bật `LAB_USER_ADMIN` trên môi
-trường dùng chung.
+Mở http://localhost:3000 và đăng nhập bằng `OWNER_EMAIL` / `OWNER_PASSWORD`.
 
-Giới hạn còn lại trước khi chốt Phase 02: import nhận diện và kiểm tra cột
-IPA nhưng chưa lưu phát âm từ file vì cần người dùng xác định IPA thuộc UK
-hay US. API nhập IPA/audio trực tiếp đã có.
+## Lần đầu dùng
 
-Kiểm tra Phase 02 đã chạy trong workspace:
+1. Vào **Nội dung**, bấm **Nhập lại kho học liệu**. Importer đọc:
+   - bộ **Của tôi**: các file `VOCABULARY*.docx` trong `Vocab/` và `Writing/Vocab/` (cả thư mục con);
+   - **Bộ Forum**: các file CSV ForumFlash trong `Vocab/Forum/`, mỗi file một chủ đề, chia bài 20 từ.
+   - **Speaking**: file bộ đề dự đoán (PDF có `SPEAKING` và `QUÝ` trong tên) và file biên bản luyện (`Tổng hợp luyện…pdf`) trong `Speaking/`. Câu trả lời trong biên bản thành câu mẫu, ghép vào câu hỏi của bộ đề.
+   - **Writing**: đề Task 2 gợi ý (kèm dàn ý nếu có) trong `Writing/Task 2/Topic/*.docx`.
+   File chuyển sang thư mục khác mà nội dung không đổi vẫn giữ nguyên tiến độ và thẻ ôn.
+2. Vào **Lộ trình**, chọn bộ (Của tôi / Bộ Forum) và chủ đề, học thẻ rồi làm bài luyện.
+3. Thẻ đã đánh giá hoặc bấm **+ Ôn tập** sẽ vào **Ôn tập**, lịch ôn tính theo FSRS.
+4. **Speaking** (tab trong Lộ trình): mở chủ đề, tự trả lời trước rồi mới mở câu mẫu. Câu chưa có mẫu thì bấm **Viết mẫu bằng AI**; AI chỉ viết theo **Hồ sơ trả lời**, chi tiết nó tự thêm nằm ở mục cần xác nhận. **Luyện hỏi đáp** ghi âm, Chrome chuyển giọng nói thành chữ (sửa lại được), AI chấm Fluency, Lexical, Grammar; phát âm không chấm.
+5. **Writing**: chọn đề Task 2 hoặc bấm **Thêm đề** (Task 1 kèm ảnh biểu đồ). Bài tự lưu nháp; **Nộp và chấm** cho điểm 4 tiêu chí, gạch lỗi trong bài, gợi ý từ vựng và bản viết lại band 8. Mọi bài nộp đều được giữ.
 
--   `mvn -q "-Dtest=TextNormalizationServiceTest,ImportColumnDetectorTest,TabularFileParserTest" test`
--   `mvn -q "-Dtest=Phase2ApiIntegrationTest" test`
--   `npm run build` trong `frontend/`
--   Python unit tests cho AI mock service.
+Mỗi lần gọi Gemini được ghi vào bảng `ai_call` (không lưu khoá, không lưu ảnh). Điểm AI chỉ là ước lượng.
 
-`docker-compose.yml` ghi chú cấu hình PostgreSQL đã dựng trên server.
-Ứng dụng không chạy Docker Compose trong quy trình này.
+Nhập lại nhiều lần vẫn an toàn: mục không đổi giữ nguyên, mục đã sửa tay trong **Nội dung** không bị ghi đè (báo xung đột), mục không còn trong file thì bị ẩn chứ không xoá.
+
+## Kiểm tra
+
+```powershell
+cd frontend; npm run typecheck
+```
+
+## Chưa làm
+
+Reading, Listening, Ngữ pháp; bài lý thuyết Writing (các file phương pháp trong `Writing/Task 1`, `Writing/Task 2`); đọc theo video Speaking; bài nối từ với nghĩa; bài PRACTICE gốc trong học liệu; nhập CSV/XLSX.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả chấm Writing — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; align-items: center; padding: 28px 32px; }
+  .band-num { display: grid; justify-items: center; gap: 4px; padding-right: 36px; border-right: 1px dashed var(--line-strong); }
+  .band-num strong { font-size: 4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+  .band-num span { font-size: .8125rem; color: var(--muted); }
+  .crit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .crit div { display: grid; gap: 8px; }
+  .crit b { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .crit span { font-size: .8125rem; color: var(--muted); line-height: 1.35; min-height: 2.7em; }
+  .crit .bar > span { background: var(--ink-2); }
+  .crit .weak b { color: var(--pen); }
+  .crit .weak .bar > span { background: var(--pen); }
+  .band-note { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: .8125rem; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
+
+  .graded { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+  .essay { padding: 36px 44px; font-family: var(--font-read); font-size: 1.125rem; line-height: 2.1; }
+  .essay p + p { margin-top: 1em; }
+  .essay .ins { margin: 0 2px; }
+  .essay-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: var(--font-ui); }
+  .essay-head h2 { font-size: 1.0625rem; }
+
+  .notes { display: grid; gap: 12px; }
+  .note { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; padding: 16px 18px; border-radius: 16px; background: var(--sheet); border: 1px solid var(--line); }
+  .note .note-pin { width: 24px; height: 24px; font-size: .75rem; margin: 0; }
+  .note .kind { display: flex; gap: 8px; align-items: center; }
+  .note p { grid-column: 2; font-size: .9375rem; line-height: 1.55; }
+  .note .fix { grid-column: 2; font-family: var(--font-read); font-size: .9375rem; }
+  .note.active { border-color: var(--pen); box-shadow: 0 0 0 1px var(--pen); }
+
+  .upgrades { padding: 20px 22px; }
+  .upgrades h2 { font-size: 1rem; }
+  .up { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.3fr); gap: 10px; align-items: center; margin-top: 12px; font-size: .9375rem; }
+  .up .from { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .up .to { font-weight: 600; color: var(--ink); }
+  .history { display: flex; align-items: center; gap: 10px; padding: 16px 20px; font-size: .875rem; }
+  .history .tag { margin-left: auto; }
+
+  @media (max-width: 760px) {
+    .band { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+    .band-num { border-right: 0; padding-right: 0; border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; }
+    .crit { grid-template-columns: 1fr 1fr; }
+    .graded { grid-template-columns: 1fr; }
+    .essay { padding: 22px 18px; font-size: 1.0625rem; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="roadmap"></div>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <p class="muted small">Task 2, chủ đề Environment</p>
+      <h1>Kết quả chấm bài</h1>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn btn-line">Xem bản viết lại</button>
+    <button class="btn btn-primary">Sửa và nộp lại</button>
+  </div>
+
+  <section class="sheet band" aria-label="Điểm">
+    <div class="band-num"><strong>6.0</strong><span>band ước lượng</span></div>
+    <div class="crit">
+      <div><b>6.0</b><div class="bar"><span style="width:66%"></span></div><span>Task Response</span></div>
+      <div><b>6.5</b><div class="bar"><span style="width:72%"></span></div><span>Coherence and Cohesion</span></div>
+      <div><b>6.0</b><div class="bar"><span style="width:66%"></span></div><span>Lexical Resource</span></div>
+      <div class="weak"><b>5.5</b><div class="bar"><span style="width:61%"></span></div><span>Grammatical Range and Accuracy</span></div>
+    </div>
+    <p class="band-note"><i data-ic="sparkle" class="ic-sm"></i>AI chấm dựa trên IELTS Writing band descriptors. Điểm chỉ để tham khảo, không thay giám khảo thật.</p>
+  </section>
+
+  <div class="graded">
+    <article class="sheet essay" aria-label="Bài viết đã chữa">
+      <div class="essay-head"><h2>Bài của bạn, 268 từ</h2><span class="tag tag-pen">5 lỗi cần sửa</span></div>
+      <p>Nowadays, cheap electronic devices such as earbuds and phones <span class="del">is</span> <span class="ins">are</span><span class="note-pin">1</span> becoming more popular. Many people buy them and throw them away after a short time. I completely agree that this trend is a negative development for the environment, because it <span class="del">create</span> <span class="ins">creates</span><span class="note-pin">2</span> <span class="del">a lot of</span> <span class="ins">a large volume of</span><span class="note-pin">3</span> electronic waste and wastes natural resources.</p>
+      <p>Firstly, disposable devices make the problem of e-waste more serious. When they are thrown away, the toxic substances inside them like lead and mercury can <span class="del">leak</span> <span class="ins">leach</span> into soil and water. For example, in Ghana, the Agbogbloshie dump receives <span class="del">thousands tons</span> <span class="ins">thousands of tonnes</span><span class="note-pin">4</span> of old electronics every year, and the people living there suffer from <span class="del">very bad</span> <span class="ins">serious</span><span class="note-pin">5</span> health problems.</p>
+    </article>
+
+    <aside class="notes" aria-label="Nhận xét">
+      <div class="note active"><span class="note-pin">1</span><div class="kind"><span class="tag tag-pen">Ngữ pháp</span></div><p>Chủ ngữ số nhiều "devices" đi với "are".</p></div>
+      <div class="note"><span class="note-pin">2</span><div class="kind"><span class="tag tag-pen">Ngữ pháp</span></div><p>"it" là số ít, động từ thêm -s.</p></div>
+      <div class="note"><span class="note-pin">3</span><div class="kind"><span class="tag">Từ vựng</span></div><p>"a lot of" quá thân mật cho bài học thuật.</p></div>
+      <div class="note"><span class="note-pin">4</span><div class="kind"><span class="tag tag-pen">Ngữ pháp</span></div><p>Cần "of" sau "thousands"; tiếng Anh Anh dùng "tonnes".</p></div>
+      <div class="note"><span class="note-pin">5</span><div class="kind"><span class="tag">Từ vựng</span></div><p>Thay "very bad" bằng tính từ chính xác hơn.</p></div>
+
+      <section class="sheet upgrades">
+        <h2>Từ vựng nâng cấp</h2>
+        <div class="up"><span class="from">become more popular</span><i data-ic="chevron" class="ic-sm muted"></i><span class="to">proliferate</span></div>
+        <div class="up"><span class="from">very bad</span><i data-ic="chevron" class="ic-sm muted"></i><span class="to">detrimental, severe</span></div>
+        <div class="up"><span class="from">throw away</span><i data-ic="chevron" class="ic-sm muted"></i><span class="to">discard, dispose of</span></div>
+      </section>
+
+      <div class="sheet history"><i data-ic="history" class="ic-sm"></i>Lần nộp thứ 2 của đề này<span class="tag tag-ok">5.5 lên 6.0</span></div>
+    </aside>
+  </div>
+</main>
+
+<div data-tabbar="roadmap"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

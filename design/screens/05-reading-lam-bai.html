@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading — Smart Machines in the Classroom — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .pane { overflow: auto; }
+  .passage { background: var(--sheet); border-right: 1px solid var(--line); }
+  .passage-in { max-width: 70ch; margin: 0 auto; padding: 36px 48px 64px; }
+  .passage h1 { font-family: var(--font-read); font-weight: 600; font-size: 1.875rem; letter-spacing: -.01em; line-height: 1.25; }
+  .passage .meta { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+  .para { position: relative; margin-top: 22px; font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.8; }
+  .para .letter { position: absolute; left: -34px; top: 2px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--ink-soft); color: var(--ink); font: 700 .75rem/1 var(--font-ui); }
+  .float-tools { position: absolute; z-index: 3; display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--ink); color: var(--paper); box-shadow: 0 10px 24px -12px rgba(15, 61, 58, .6); font: 500 .8125rem/1 var(--font-ui); }
+  .float-tools button { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; color: var(--paper); }
+  .float-tools button:first-child { background: rgba(255, 255, 255, .12); }
+  .float-tools .sw { width: 14px; height: 14px; border-radius: 4px; background: var(--marker); }
+
+  .questions-in { padding: 28px 32px 24px; }
+  .instr { padding: 18px 20px; border-radius: 16px; background: var(--sheet); border: 1px solid var(--line); }
+  .instr h2 { font-size: 1.0625rem; }
+  .instr p { margin-top: 6px; font-size: .9375rem; }
+  .defs { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 10px; font-size: .875rem; }
+  .defs b { color: var(--ink); }
+  .method { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 12px 16px; border-radius: 12px; background: var(--marker-soft); font-size: .875rem; font-weight: 600; color: #5C4600; }
+  .method .ic { margin-left: auto; }
+
+  .qs { margin-top: 18px; display: grid; gap: 10px; }
+  .qi { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 12px; padding: 16px; border-radius: 16px; border: 1px solid transparent; }
+  .qi .no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #EEE7D6; font-weight: 700; font-size: .875rem; }
+  .qi.answered .no { background: var(--ink); color: var(--paper); }
+  .qi.current { background: var(--sheet); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .qi.current .no { background: var(--marker); color: var(--ink); }
+  .qi p { font-size: .9688rem; line-height: 1.55; }
+  .qi .seg { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .qi .flag { grid-column: 2; }
+
+  .qnav { position: sticky; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 12px 32px; background: var(--paper); border-top: 1px solid var(--line); }
+  .qnav a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line-strong); font-weight: 600; font-size: .875rem; background: var(--sheet); }
+  .qnav a.done { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .qnav a.now { border-color: var(--ink); background: var(--marker); }
+  .qnav a.flagged { border-color: var(--pen); color: var(--pen); }
+
+  .mtabs { display: none; }
+
+  @media (max-width: 760px) {
+    body { height: auto; overflow: visible; }
+    .split { display: block; }
+    .passage { display: none; }
+    .mtabs { display: flex; padding: 10px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .mtabs .tabs { width: 100%; }
+    .mtabs .tabs button { flex: 1; justify-content: center; }
+    .questions-in { padding: 16px 12px 24px; }
+    .qi { padding: 14px 12px; grid-template-columns: 30px minmax(0, 1fr); }
+    .qi .seg { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .qnav { padding: 10px 12px 14px; overflow-x: auto; }
+    .qnav .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="02-lo-trinh.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Smart Machines in the Classroom: Promise or Peril?</b><span>Reading T/F/NG, bài tự soạn số 1</span></div>
+  <span class="timer"><i data-ic="clock" class="ic-sm"></i>14:32</span>
+  <button class="btn btn-primary btn-sm">Nộp bài</button>
+</header>
+
+<div class="mtabs">
+  <div class="tabs" role="tablist"><button role="tab">Bài đọc</button><button role="tab" aria-selected="true">Câu hỏi 3/10</button></div>
+</div>
+
+<div class="split">
+  <article class="pane passage" aria-label="Bài đọc">
+    <div class="passage-in">
+      <h1>Smart Machines in the Classroom: Promise or Peril?</h1>
+      <p class="meta">Đoạn A đến F, khoảng 1.100 từ. Bôi đen để highlight hoặc ghi chú.</p>
+
+      <p class="para"><span class="letter">A</span>In the last ten years, artificial intelligence, often called AI, has begun to enter classrooms across the globe. This technology, which can perform tasks that normally require human thought, is being introduced into schools at a rapid pace. Some educators believe AI will bring about a spectacular change, offering every student a personal tutor who never gets tired. However, many experts and parents are becoming increasingly worried. They argue that we do not yet have sufficient rules or government oversight to control how AI is used in education.</p>
+
+      <p class="para"><span class="letter">B</span>The most obvious benefit of AI in education is its ability to save teachers significant amounts of time. Teachers, who are often overwhelmed by paperwork and grading, can use AI software to mark simple homework assignments. Furthermore, AI can be a lifeline for students in remote areas where there is a shortage of qualified teachers. Although this seems entirely positive, a closer examination reveals a number of troubling issues that cannot be ignored.</p>
+
+      <p class="para" style="position:relative"><span class="letter">C</span>One of the greatest worries, which has been raised by privacy advocates, concerns the collection of personal data. When a student uses an AI learning application, the software monitors almost everything that they do. In the European Union, a law known as <span class="hl">GDPR was designed to protect people's digital information</span>. However, recent reports have revealed that some AI tools used in schools in <span class="hl">France and Germany have been secretly collecting data about students' emotional states</span>. This sensitive information is gathered by software that uses the computer's camera to analyse facial expressions. <span class="hl">Dr. Alistair Finch</span>, who is a researcher at a university in Edinburgh, has criticised this practice strongly. He argues that creating detailed digital profiles of children could undermine their future opportunities.
+        <span class="float-tools" style="left:150px; top:-46px" role="toolbar" aria-label="Công cụ bôi đen">
+          <button><span class="sw"></span>Highlight</button>
+          <button><i data-ic="note" class="ic-sm"></i>Ghi chú</button>
+          <button><i data-ic="plus" class="ic-sm"></i>Ôn tập</button>
+        </span>
+      </p>
+
+      <p class="para"><span class="letter">D</span>Another significant concern, which is perhaps even more difficult to solve, is algorithmic bias. AI systems are not born intelligent; they are trained using vast quantities of historical data. If that data contains examples of human prejudice, the AI will learn and often amplify those prejudices. For instance, a widely cited study in the United States examined an automated essay-scoring engine.</p>
+    </div>
+  </article>
+
+  <section class="pane questions" aria-label="Câu hỏi">
+    <div class="questions-in">
+      <div class="instr">
+        <h2>Questions 1–10</h2>
+        <p>Do the following statements agree with the information given in the passage?</p>
+        <div class="defs">
+          <b>TRUE</b><span>if the statement agrees with the information</span>
+          <b>FALSE</b><span>if the statement contradicts the information</span>
+          <b>NOT GIVEN</b><span>if there is no information on this</span>
+        </div>
+        <div class="method"><i data-ic="highlighter" class="ic-sm"></i>Cách làm T/F/NG: gạch từ khoá, lướt tìm, đối chiếu<i data-ic="down" class="ic-sm"></i></div>
+      </div>
+
+      <ol class="qs">
+        <li class="qi answered"><span class="no">1</span><p>The law known as GDPR in the European Union allows AI software to gather information about a student's emotional condition.</p>
+          <div class="seg"><button aria-pressed="true">TRUE</button><button>FALSE</button><button>NOT GIVEN</button></div></li>
+        <li class="qi answered"><span class="no">2</span><p>AI tools used in French and German schools collected sensitive emotional data without the students being aware of it.</p>
+          <div class="seg"><button aria-pressed="true">TRUE</button><button>FALSE</button><button>NOT GIVEN</button></div></li>
+        <li class="qi answered"><span class="no">3</span><p>Dr. Alistair Finch has studied the use of AI to create detailed digital profiles of children for many years.</p>
+          <div class="seg"><button>TRUE</button><button>FALSE</button><button aria-pressed="true">NOT GIVEN</button></div></li>
+        <li class="qi current"><span class="no">4</span><p>The digital profiles created by AI systems could have a harmful effect on students who want to pursue higher education in the future.</p>
+          <div class="seg"><button>TRUE</button><button>FALSE</button><button>NOT GIVEN</button></div></li>
+        <li class="qi"><span class="no">5</span><p>The study of the automated essay-scoring engine in the United States showed that it unfairly scores writing styles associated with specific minority groups.</p>
+          <div class="seg"><button>TRUE</button><button>FALSE</button><button>NOT GIVEN</button></div></li>
+        <li class="qi"><span class="no">6</span><p>AI recommendation software in India encouraged more female students to enter the field of engineering.</p>
+          <div class="seg"><button>TRUE</button><button>FALSE</button><button>NOT GIVEN</button></div></li>
+      </ol>
+    </div>
+
+    <nav class="qnav" aria-label="Chuyển câu">
+      <a class="done" href="#">1</a><a class="done" href="#">2</a><a class="done" href="#">3</a><a class="now" href="#">4</a><a href="#">5</a><a href="#">6</a><a class="flagged" href="#">7</a><a href="#">8</a><a href="#">9</a><a href="#">10</a>
+      <span class="spacer"></span>
+      <button class="btn btn-line btn-sm"><i data-ic="flag" class="ic-sm"></i>Đánh dấu</button>
+    </nav>
+  </section>
+</div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

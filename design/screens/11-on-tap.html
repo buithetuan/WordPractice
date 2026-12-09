@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .due { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; padding: 30px 32px; border-radius: var(--r-xl); background: var(--ink); color: var(--paper); }
+  .due h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -.03em; }
+  .due p { margin-top: 8px; color: rgba(245, 240, 227, .72); }
+  .due .btn { margin-top: 20px; }
+  .forecast h3 { font-size: .875rem; font-weight: 600; color: rgba(245, 240, 227, .72); }
+  .cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 140px; margin-top: 12px; }
+  .col { display: grid; justify-items: center; gap: 6px; align-self: end; }
+  .col b { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+  .col i { width: 100%; border-radius: 8px 8px 4px 4px; background: rgba(245, 240, 227, .22); }
+  .col.now i { background: var(--marker); }
+  .col span { font-size: .75rem; color: rgba(245, 240, 227, .65); }
+  .col.now span { color: var(--paper); font-weight: 700; }
+
+  .decks-head { display: flex; align-items: center; gap: 12px; margin: 36px 0 14px; }
+  .decks-head h2 { font-size: 1.375rem; }
+  .menu { position: relative; }
+  .menu-pop { position: absolute; right: 0; top: 52px; z-index: 3; width: 280px; padding: 6px; border-radius: 16px; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 18px 40px -20px rgba(15, 61, 58, .45); }
+  .menu-pop a { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; padding: 10px 12px; border-radius: 10px; }
+  .menu-pop a:first-child { background: var(--paper); }
+  .menu-pop b { font-size: .9375rem; }
+  .menu-pop span { grid-column: 2; font-size: .8125rem; color: var(--muted); }
+
+  .dtable { width: 100%; border-collapse: collapse; }
+  .dtable th { text-align: left; padding: 14px 16px; font-size: .8125rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+  .dtable td { padding: 16px; border-bottom: 1px dashed var(--line); font-size: .9375rem; }
+  .dtable tr:last-child td { border-bottom: 0; }
+  .dtable td:first-child, .dtable th:first-child { padding-left: 24px; }
+  .dtable td:last-child, .dtable th:last-child { padding-right: 24px; text-align: right; }
+  .dname b { display: block; }
+  .dname span { font-size: .8125rem; color: var(--muted); }
+  .known { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+  .known .bar { flex: 1; }
+  .known .bar > span { background: var(--ok); }
+  .duecell { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .duecell.zero { color: var(--line-strong); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .due { grid-template-columns: 1fr; padding: 22px 20px; gap: 22px; }
+    .due h2 { font-size: 1.75rem; }
+    .due .btn { width: 100%; }
+    .cols { height: 110px; gap: 6px; }
+    .menu-pop { display: none; }
+    .dtable th:nth-child(2), .dtable td:nth-child(2), .dtable th:nth-child(4), .dtable td:nth-child(4) { display: none; }
+    .dtable td:first-child, .dtable th:first-child { padding-left: 16px; }
+    .dtable td:last-child, .dtable th:last-child { padding-right: 16px; }
+    .dtable td { padding: 14px 10px; }
+    .decks-head { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="review"></div>
+
+<main class="page">
+  <section class="due" aria-label="Thẻ đến hạn">
+    <div>
+      <h2>24 thẻ đến hạn hôm nay</h2>
+      <p>Ôn đúng hẹn giúp nhớ lâu hơn. Mất khoảng 8 phút.</p>
+      <a class="btn btn-marker" href="03-hoc-the.html">Ôn ngay 24 thẻ</a>
+    </div>
+    <div class="forecast">
+      <h3>Số thẻ đến hạn 7 ngày tới</h3>
+      <div class="cols">
+        <div class="col now"><b>24</b><i style="height:96px"></i><span>Hôm nay</span></div>
+        <div class="col"><b>11</b><i style="height:44px"></i><span>T5</span></div>
+        <div class="col"><b>18</b><i style="height:72px"></i><span>T6</span></div>
+        <div class="col"><b>6</b><i style="height:24px"></i><span>T7</span></div>
+        <div class="col"><b>9</b><i style="height:36px"></i><span>CN</span></div>
+        <div class="col"><b>21</b><i style="height:84px"></i><span>T2</span></div>
+        <div class="col"><b>4</b><i style="height:16px"></i><span>T3</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="decks-head">
+    <h2>Bộ thẻ</h2><span class="muted small">6 bộ, 315 thẻ</span>
+    <span class="spacer"></span>
+    <div class="menu">
+      <button class="btn btn-primary"><i data-ic="plus" class="ic-sm"></i>Tạo bộ thẻ</button>
+      <div class="menu-pop" role="menu">
+        <a href="#" role="menuitem"><i data-ic="edit" class="ic-sm"></i><b>Nhập tay</b><span>Gõ từng dòng từ và nghĩa</span></a>
+        <a href="#" role="menuitem"><i data-ic="note" class="ic-sm"></i><b>Dán danh sách</b><span>Chọn ký tự ngăn cách từ và nghĩa</span></a>
+        <a href="#" role="menuitem"><i data-ic="upload" class="ic-sm"></i><b>Nhập file</b><span>CSV, TSV hoặc XLSX, tối đa 5 MB</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="sheet" aria-label="Danh sách bộ thẻ">
+    <table class="dtable">
+      <thead><tr><th>Bộ thẻ</th><th>Nguồn</th><th>Đến hạn</th><th>Đã thuộc</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="dname"><b>Environment</b><span>128 thẻ</span></td><td><span class="tag">Chủ đề từ vựng</span></td><td class="duecell">9</td><td><div class="known"><div class="bar"><span style="width:41%"></span></div><span class="small num">41%</span></div></td><td><button class="btn btn-line btn-sm">Ôn bộ này</button></td></tr>
+        <tr><td class="dname"><b>Technology</b><span>107 thẻ</span></td><td><span class="tag">Chủ đề từ vựng</span></td><td class="duecell">6</td><td><div class="known"><div class="bar"><span style="width:12%"></span></div><span class="small num">12%</span></div></td><td><button class="btn btn-line btn-sm">Ôn bộ này</button></td></tr>
+        <tr><td class="dname"><b>Smart Machines in the Classroom</b><span>12 thẻ</span></td><td><span class="tag tag-marker">Bài đọc</span></td><td class="duecell">5</td><td><div class="known"><div class="bar"><span style="width:8%"></span></div><span class="small num">8%</span></div></td><td><button class="btn btn-line btn-sm">Ôn bộ này</button></td></tr>
+        <tr><td class="dname"><b>Audio 1: Health club customer research</b><span>18 thẻ</span></td><td><span class="tag tag-marker">Bài nghe</span></td><td class="duecell">4</td><td><div class="known"><div class="bar"><span style="width:22%"></span></div><span class="small num">22%</span></div></td><td><button class="btn btn-line btn-sm">Ôn bộ này</button></td></tr>
+        <tr><td class="dname"><b>Collocations hay dùng trong Task 2</b><span>36 thẻ</span></td><td><span class="tag tag-plain">Tự tạo</span></td><td class="duecell zero">0</td><td><div class="known"><div class="bar"><span style="width:67%"></span></div><span class="small num">67%</span></div></td><td><button class="btn btn-ghost btn-sm">Học thêm</button></td></tr>
+        <tr><td class="dname"><b>Câu ví dụ ngữ pháp</b><span>14 thẻ</span></td><td><span class="tag tag-plain">Tự tạo</span></td><td class="duecell zero">0</td><td><div class="known"><div class="bar"><span style="width:50%"></span></div><span class="small num">50%</span></div></td><td><button class="btn btn-ghost btn-sm">Học thêm</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<div data-tabbar="review"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

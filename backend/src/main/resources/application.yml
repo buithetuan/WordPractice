@@ -1,27 +1,47 @@
+# Cấu hình đọc từ ../.env (thư mục gốc dự án) khi chạy trong backend/, hoặc .env cạnh nơi chạy.
 spring:
-  application:
-    name: vocab-lab-backend
   config:
     import:
-      - optional:file:.env[.properties]
       - optional:file:../.env[.properties]
-  profiles:
-    active: local
-
-debug: false
+      - optional:file:.env[.properties]
+  application:
+    name: wordpractice
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:vocab_learning}?options=-c%20TimeZone=UTC
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    property-naming-strategy: LOWER_CAMEL_CASE
+    default-property-inclusion: non_null
+    time-zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
 
 server:
-  port: ${BACKEND_PORT:8080}
+  port: ${BACKEND_PORT:8081}
+  servlet:
+    session:
+      timeout: 30d
+      cookie:
+        same-site: lax
+        http-only: true
+
+app:
+  # Thư mục học liệu tải từ Drive (tương đối với backend/)
+  materials-root: ${MATERIALS_ROOT:../materials/Ielts2026}
+  owner:
+    email: ${OWNER_EMAIL:}
+    password: ${OWNER_PASSWORD:}
+    name: ${OWNER_NAME:Chủ dự án}
+  study-zone: Asia/Ho_Chi_Minh
+  # Ghi âm Speaking, ảnh đề Writing (tương đối với backend/)
+  data-dir: ${DATA_DIR:../data}
 
 logging:
   level:
-    root: INFO
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info
-  endpoint:
-    health:
-      show-details: always
+    com.wordpractice: INFO

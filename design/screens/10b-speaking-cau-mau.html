@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travelling — Speaking Part 1 — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .crumb { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: .875rem; color: var(--muted); }
+  .crumb a { color: var(--ink-2); font-weight: 600; }
+  .t-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 14px 0 22px; }
+  .t-head h1 { font-size: 2.25rem; letter-spacing: -.025em; }
+  .t-head h1 small { font-size: 1.25rem; color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .t-head p { margin-top: 6px; color: var(--muted); }
+  .t-actions { display: flex; gap: 10px; margin-left: auto; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+
+  /* Một câu hỏi */
+  .q { padding: 20px 22px; }
+  .q + .q { margin-top: 14px; }
+  .q-top { display: flex; gap: 12px; align-items: flex-start; }
+  .q-no { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: .8125rem; }
+  .q h2 { flex: 1; font-family: var(--font-read); font-weight: 600; font-size: 1.1875rem; line-height: 1.4; letter-spacing: 0; }
+  .q-tools { display: flex; gap: 6px; }
+
+  .ans { margin: 14px 0 0 40px; display: grid; gap: 10px; }
+  .layer { position: relative; padding: 12px 16px 12px 18px; border-radius: 14px; background: #FBF6E8; font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.65; }
+  .layer::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--ink-2); }
+  .layer.why::before { background: var(--marker); }
+  .layer .lbl { display: block; font-family: var(--font-ui); font-size: .75rem; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
+  .layer.why .lbl { color: #8A6A00; }
+  .fact { text-decoration: underline dotted var(--pen); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
+
+  /* Lớp còn che */
+  .reveal { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; border: 1.5px dashed var(--line-strong); color: var(--muted); font-size: .9375rem; }
+  .reveal .btn { margin-left: auto; }
+  .reveal .blur { flex: 1; height: 10px; border-radius: 6px; background: repeating-linear-gradient(90deg, #E9E0CC 0 46px, transparent 46px 54px); }
+
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0 40px; }
+
+  /* Câu mở rộng gắn dưới câu gốc */
+  .extras { margin: 14px 0 0 40px; padding-left: 16px; border-left: 2px dashed var(--line-strong); display: grid; gap: 10px; }
+  .ex { display: flex; align-items: center; gap: 10px; }
+  .ex p { flex: 1; font-family: var(--font-read); font-size: 1rem; }
+  .ex .tag { flex: none; }
+
+  .topic-extra { margin-top: 14px; padding: 16px 22px; border: 1.5px dashed var(--line-strong); border-radius: var(--r-lg); display: flex; align-items: center; gap: 12px; }
+  .topic-extra p { flex: 1; font-family: var(--font-read); font-size: 1.0625rem; }
+
+  /* Cột phải */
+  .aside { display: grid; gap: 16px; position: sticky; top: 16px; }
+  .aside .sheet { padding: 20px; }
+  .aside h3 { font-size: 1rem; }
+  .aside .hint { margin-top: 4px; font-size: .8125rem; color: var(--muted); }
+  .facts { margin-top: 12px; display: grid; gap: 10px; }
+  .fct { padding: 12px; border-radius: 12px; background: var(--pen-soft); }
+  .fct b { display: block; font-size: .875rem; color: var(--text); font-weight: 600; }
+  .fct span { font-size: .75rem; color: var(--pen); font-weight: 600; }
+  .fct .row { margin-top: 8px; gap: 6px; }
+  .phr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .phr .hl { font-family: var(--font-read); font-size: .9375rem; padding: 0 2px; }
+  .rules { margin-top: 10px; display: grid; gap: 8px; counter-reset: r; }
+  .rules li { position: relative; padding-left: 26px; font-size: .875rem; line-height: 1.45; }
+  .rules li::before { counter-increment: r; content: counter(r); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink-soft); color: var(--ink); font-size: .6875rem; font-weight: 700; }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .aside { position: static; }
+    .aside .rules-card { display: none; }
+    .t-head h1 { font-size: 1.75rem; }
+    .t-actions { margin-left: 0; width: 100%; }
+    .t-actions .btn { flex: 1; }
+    .q { padding: 16px; }
+    .ans, .meta, .extras { margin-left: 0; }
+    .q h2 { font-size: 1.0625rem; }
+    .q-tools .hide-m { display: none; }
+    .reveal { flex-wrap: wrap; }
+    .reveal .blur { display: none; }
+    .topic-extra { flex-wrap: wrap; padding: 14px 16px; }
+    .topic-extra p { flex: 1 1 100%; order: 2; }
+    .topic-extra .btn { order: 3; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="roadmap"></div>
+
+<main class="page">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="10-speaking-chu-de.html">Speaking</a><i data-ic="chevron" class="ic-sm"></i><span>Dự đoán quý 3/2026</span><i data-ic="chevron" class="ic-sm"></i><span>Part 1</span></nav>
+
+  <div class="t-head">
+    <div>
+      <h1><small>4.</small>Travelling</h1>
+      <p>5 câu trong đề và 4 câu giám khảo có thể hỏi thêm. Mẫu đang ẩn, hãy tự trả lời trước.</p>
+    </div>
+    <div class="t-actions">
+      <button class="btn btn-line"><i data-ic="note" class="ic-sm"></i>Hiện tất cả mẫu</button>
+      <button class="btn btn-primary"><i data-ic="mic" class="ic-sm"></i>Luyện hỏi đáp</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section>
+      <!-- Câu 1: đã mở cả hai lớp -->
+      <article class="sheet q">
+        <div class="q-top">
+          <span class="q-no">1</span>
+          <h2>Do you like to travel?</h2>
+          <div class="q-tools">
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="Nghe câu hỏi"><i data-ic="volume" class="ic-sm"></i></button>
+            <button class="btn btn-ghost btn-sm btn-icon hide-m" aria-label="Sửa câu mẫu"><i data-ic="edit" class="ic-sm"></i></button>
+          </div>
+        </div>
+        <div class="ans">
+          <div class="layer"><span class="lbl">Trả lời chính</span>Yes, I do. I usually travel <span class="fact" title="AI đoán, chưa xác nhận">a few times a year</span>, mostly short trips within Vietnam.</div>
+          <div class="layer why"><span class="lbl">Why?</span>It's a good way to <span class="hl">take a break</span> from work. I spend most of the day at a computer, so travelling gives me a chance to <span class="hl">go outdoors</span> and see new places.</div>
+        </div>
+        <div class="meta"><span class="tag tag-plain">16 + 31 từ</span><span class="tag tag-marker">Nhập từ buổi luyện 8/12</span></div>
+      </article>
+
+      <!-- Câu 2: mới mở lớp chính -->
+      <article class="sheet q">
+        <div class="q-top">
+          <span class="q-no">2</span>
+          <h2>Do you often travel by air?</h2>
+          <div class="q-tools">
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="Nghe câu hỏi"><i data-ic="volume" class="ic-sm"></i></button>
+            <button class="btn btn-ghost btn-sm btn-icon hide-m" aria-label="Sửa câu mẫu"><i data-ic="edit" class="ic-sm"></i></button>
+          </div>
+        </div>
+        <div class="ans">
+          <div class="layer"><span class="lbl">Trả lời chính</span>Not really. Most of my trips are within Vietnam, so I usually go by <span class="hl">coach</span> or train.</div>
+          <div class="reveal"><span class="blur" aria-hidden="true"></span><button class="btn btn-line btn-sm">Mở phần Why?</button></div>
+        </div>
+      </article>
+
+      <!-- Câu 3: còn ẩn -->
+      <article class="sheet q">
+        <div class="q-top">
+          <span class="q-no">3</span>
+          <h2>How long was the longest trip you took?</h2>
+          <div class="q-tools">
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="Nghe câu hỏi"><i data-ic="volume" class="ic-sm"></i></button>
+          </div>
+        </div>
+        <div class="ans">
+          <div class="reveal"><i data-ic="mic" class="ic-sm"></i><span>Nói thử trước, rồi mở mẫu để so</span><button class="btn btn-line btn-sm">Xem trả lời chính</button></div>
+        </div>
+      </article>
+
+      <!-- Câu 4: có câu mở rộng -->
+      <article class="sheet q">
+        <div class="q-top">
+          <span class="q-no">4</span>
+          <h2>Which country would you like to travel to in the future?</h2>
+          <div class="q-tools">
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="Nghe câu hỏi"><i data-ic="volume" class="ic-sm"></i></button>
+          </div>
+        </div>
+        <div class="ans">
+          <div class="reveal"><i data-ic="mic" class="ic-sm"></i><span>Nói thử trước, rồi mở mẫu để so</span><button class="btn btn-line btn-sm">Xem trả lời chính</button></div>
+        </div>
+        <div class="extras" aria-label="Câu hỏi thêm">
+          <div class="ex"><span class="tag tag-plain">Mở rộng</span><p>What kind of technology and culture in Japan are you interested in?</p><i data-ic="down" class="ic-sm muted"></i></div>
+          <div class="ex"><span class="tag tag-plain">Mở rộng</span><p>What do you think of Japanese people?</p><i data-ic="down" class="ic-sm muted"></i></div>
+        </div>
+      </article>
+
+      <!-- Câu 5 -->
+      <article class="sheet q">
+        <div class="q-top">
+          <span class="q-no">5</span>
+          <h2>Would you like to travel to space?</h2>
+          <div class="q-tools">
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="Nghe câu hỏi"><i data-ic="volume" class="ic-sm"></i></button>
+          </div>
+        </div>
+        <div class="ans">
+          <div class="reveal"><i data-ic="mic" class="ic-sm"></i><span>Nói thử trước, rồi mở mẫu để so</span><button class="btn btn-line btn-sm">Xem trả lời chính</button></div>
+        </div>
+        <div class="extras" aria-label="Câu hỏi thêm">
+          <div class="ex"><span class="tag tag-plain">Mở rộng</span><p>Why do some people like travelling to space?</p><i data-ic="down" class="ic-sm muted"></i></div>
+        </div>
+      </article>
+
+      <div class="topic-extra">
+        <span class="tag tag-plain">Mở rộng</span>
+        <p>Which domestic destination in Vietnam would you like to travel to?</p>
+        <button class="btn btn-ghost btn-sm">Xem mẫu</button>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <section class="sheet" aria-labelledby="f-h">
+        <h3 id="f-h">Chi tiết cần xác nhận</h3>
+        <p class="hint">AI tự thêm vào câu mẫu. Sửa cho đúng thực tế trước khi học thuộc.</p>
+        <div class="facts">
+          <div class="fct"><span>AI đoán, dùng ở câu 1</span><b>Đi du lịch vài lần mỗi năm, chủ yếu trong nước</b>
+            <div class="row"><button class="btn btn-line btn-sm">Đúng</button><button class="btn btn-ghost btn-sm">Sửa</button></div></div>
+          <div class="fct"><span>AI đoán, dùng ở câu 3</span><b>Chuyến đi dài nhất khoảng một tuần, miền Trung, cùng gia đình</b>
+            <div class="row"><button class="btn btn-line btn-sm">Đúng</button><button class="btn btn-ghost btn-sm">Sửa</button></div></div>
+          <div class="fct"><span>AI đoán, dùng ở câu 4 và câu mở rộng</span><b>Muốn đến Nhật Bản (Tokyo, Kyoto) và Hà Giang</b>
+            <div class="row"><button class="btn btn-line btn-sm">Đúng</button><button class="btn btn-ghost btn-sm">Sửa</button></div></div>
+        </div>
+      </section>
+
+      <section class="sheet" aria-labelledby="p-h">
+        <h3 id="p-h">Cụm từ trong chủ đề</h3>
+        <div class="phr"><span class="hl">take a break</span><span class="hl">go outdoors</span><span class="hl">coach</span><span class="hl">public transport system</span><span class="hl">zero gravity</span><span class="hl">space tourism</span></div>
+        <button class="btn btn-line btn-sm" style="margin-top:14px;width:100%"><i data-ic="plus" class="ic-sm"></i>Thêm cả 6 cụm vào Ôn tập</button>
+      </section>
+
+      <section class="sheet rules-card" aria-labelledby="r-h">
+        <h3 id="r-h">Nguyên tắc trả lời Part 1</h3>
+        <ol class="rules">
+          <li>2–3 câu, khoảng 20–30 từ.</li>
+          <li>Trả lời chính ngắn, lý do để dành cho "Why?".</li>
+          <li>Lý do bằng dữ kiện: thói quen, giờ giấc, chi phí, ví dụ.</li>
+          <li>Câu Yes/No: 1–2 câu là đủ.</li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div data-tabbar="roadmap"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

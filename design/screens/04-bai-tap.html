@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài luyện — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .progress { width: 260px; }
+  .ring { position: relative; width: 44px; height: 44px; }
+  .ring svg { width: 44px; height: 44px; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 4; }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; font-variant-numeric: tabular-nums; }
+
+  .q { flex: 1; width: min(760px, 100%); margin: 0 auto; padding: 48px 24px 24px; }
+  .q-type { color: var(--muted); font-weight: 600; font-size: .9375rem; }
+  .prompt { margin-top: 14px; font-family: var(--font-read); font-size: 1.875rem; line-height: 1.45; letter-spacing: -.005em; }
+  .blank { display: inline-block; min-width: 150px; border-bottom: 3px solid var(--ink); text-align: center; color: var(--pen); font-family: var(--font-hand); font-size: 1.15em; line-height: 1; }
+  .blank s { text-decoration-thickness: 2px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+  .choice .mark { margin-left: auto; }
+
+  .feedback { position: sticky; bottom: 0; background: var(--pen-soft); border-top: 2px solid var(--pen); }
+  .feedback-in { width: min(760px, 100%); margin: 0 auto; padding: 20px 24px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center; }
+  .feedback h2 { color: var(--pen); font-size: 1.25rem; display: flex; gap: 8px; align-items: center; }
+  .feedback p { margin-top: 6px; }
+  .feedback .ex { font-family: var(--font-read); color: var(--text); }
+  .feedback .actions { display: flex; gap: 10px; }
+
+  @media (max-width: 760px) {
+    .progress { display: none; }
+    .q { padding: 28px 16px 16px; }
+    .prompt { font-size: 1.375rem; }
+    .blank { min-width: 100px; }
+    .choices { grid-template-columns: 1fr; margin-top: 24px; gap: 10px; }
+    .feedback-in { grid-template-columns: 1fr; padding: 16px; }
+    .feedback .actions .btn { flex: 1; }
+    .feedback .kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="02-lo-trinh.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Environment, bài 7</b><span>Bài luyện, bước 2 trên 2</span></div>
+  <div class="progress"><div class="bar"><span style="width:50%"></span></div></div>
+  <b class="num">6/12</b>
+  <div class="ring" aria-label="Còn 14 giây">
+    <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke="var(--line)"/><circle cx="22" cy="22" r="19" stroke="var(--marker)" stroke-dasharray="119.4" stroke-dashoffset="64" stroke-linecap="round"/></svg>
+    <b>0:14</b>
+  </div>
+</header>
+
+<main class="q">
+  <p class="q-type">Chọn từ điền vào chỗ trống</p>
+  <p class="prompt">Prolonged <span class="blank"><s>erosion</s></span> forced farmers to abandon their lands.</p>
+
+  <div class="choices" role="radiogroup" aria-label="Phương án">
+    <button class="choice is-right" role="radio"><span class="key">A</span>drought<i data-ic="check" class="mark"></i></button>
+    <button class="choice is-wrong" role="radio" aria-checked="true"><span class="key">B</span>erosion<i data-ic="x" class="mark"></i></button>
+    <button class="choice" role="radio"><span class="key">C</span>emissions</button>
+    <button class="choice" role="radio"><span class="key">D</span>disposal</button>
+  </div>
+</main>
+
+<section class="feedback" aria-live="polite">
+  <div class="feedback-in">
+    <div>
+      <h2><i data-ic="x"></i>Chưa đúng, đáp án là drought</h2>
+      <p><b>drought</b> <span class="muted">/draʊt/, danh từ:</span> hạn hán. <b>erosion</b> <span class="muted">là xói mòn.</span></p>
+      <p class="ex">Prolonged drought forced farmers to abandon their lands.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-line"><i data-ic="plus" class="ic-sm"></i>Ôn tập</button>
+      <button class="btn btn-primary">Câu tiếp <span class="kbd">Enter</span></button>
+    </div>
+  </div>
+</section>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

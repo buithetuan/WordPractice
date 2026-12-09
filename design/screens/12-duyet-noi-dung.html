@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt đáp án — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .import { display: flex; align-items: center; gap: 16px; padding: 14px 20px; margin-bottom: 20px; font-size: .875rem; }
+  .import b { font-weight: 600; }
+  .import .facts { display: flex; gap: 18px; color: var(--muted); }
+  .import .facts .err { color: var(--pen); font-weight: 600; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
+  .filters button { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--sheet); font-size: .875rem; font-weight: 500; }
+  .filters button b { font-variant-numeric: tabular-nums; }
+  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .filters .dot { width: 8px; height: 8px; }
+
+  .queue { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .list { padding: 6px; }
+  .item { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; }
+  .item + .item { border-top: 1px dashed var(--line); }
+  .item[aria-current="true"] { background: var(--marker-soft); border-top-color: transparent; }
+  .item[aria-current="true"] + .item { border-top-color: transparent; }
+  .item b { font-size: .875rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .meta { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); }
+
+  .detail { padding: 26px 28px; }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .8125rem; color: var(--muted); }
+  .detail h2 { margin-top: 12px; font-family: var(--font-read); font-weight: 500; font-size: 1.25rem; line-height: 1.5; }
+  .opts { display: grid; gap: 8px; margin-top: 16px; }
+  .opts .choice { min-height: 52px; font-size: .9375rem; }
+  .opts .src { margin-left: auto; }
+
+  .context { margin-top: 22px; padding: 16px 18px; border-radius: 14px; background: var(--paper); border: 1px dashed var(--line-strong); }
+  .context h3 { font-size: .875rem; display: flex; align-items: center; gap: 8px; }
+  .context .path { font-size: .8125rem; color: var(--muted); margin-top: 4px; word-break: break-all; }
+  .context .snip { margin-top: 10px; font-family: var(--font-read); font-size: .9375rem; line-height: 1.7; }
+  .green-hl { background: #B9E4B9; padding: 0 3px; border-radius: 2px; }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .actions .muted { margin-left: auto; font-size: .8125rem; }
+
+  @media (max-width: 760px) {
+    .import { flex-wrap: wrap; }
+    .import .facts { flex-wrap: wrap; gap: 6px 14px; }
+    .queue { grid-template-columns: 1fr; }
+    .list { display: none; }
+    .detail { padding: 20px 16px; }
+    .actions .btn { flex: 1; }
+    .actions .kbd, .actions .muted { display: none; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="content"></div>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1>Quản lý nội dung</h1>
+      <p>Nội dung nhập từ kho Ielts2026. Câu chưa xác nhận vẫn làm được nhưng không tính điểm.</p>
+    </div>
+  </div>
+
+  <section class="sheet import" aria-label="Lần nhập gần nhất">
+    <i data-ic="refresh" class="ic-sm"></i>
+    <b>Lần nhập gần nhất 21:30, 09/12/2026</b>
+    <div class="facts"><span>thêm 1.218</span><span>cập nhật 0</span><span>ẩn 0</span><span class="err">3 lỗi</span></div>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm">Xem lỗi</button>
+    <button class="btn btn-line btn-sm">Nhập lại kho học liệu</button>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true">Duyệt đáp án</button>
+    <button role="tab">Bài học</button>
+    <button role="tab">Từ vựng</button>
+    <button role="tab">Audio và ảnh đề</button>
+  </div>
+
+  <div class="filters" role="group" aria-label="Lọc theo trạng thái đáp án">
+    <button aria-pressed="true">Cần duyệt <b>650</b></button>
+    <button><span class="dot" style="color:var(--line-strong)"></span>Chưa có đáp án <b>214</b></button>
+    <button><span class="dot" style="color:var(--pen)"></span>Bài làm trong vở <b>380</b></button>
+    <button><span class="dot" style="color:#C99A00"></span>AI đề xuất <b>56</b></button>
+    <button><span class="dot" style="color:var(--ok)"></span>Đã xác nhận <b>568</b></button>
+  </div>
+
+  <div class="queue">
+    <nav class="sheet list" aria-label="Hàng đợi">
+      <a class="item" href="#" aria-current="true"><b>1. In the first paragraph, what does the writer suggest about earlier ideas of urban progress?</b><span class="meta"><span class="tag tag-marker">AI đề xuất</span>Reading MCQ</span></a>
+      <a class="item" href="#"><b>2. The writer mentions the ring road project in order to show that…</b><span class="meta"><span class="tag tag-plain">Chưa có</span>Reading MCQ</span></a>
+      <a class="item" href="#"><b>9. Tea and beer both helped to prevent dysentery in Britain.</b><span class="meta"><span class="tag tag-pen">Trong vở: T</span>Reading T/F/NG</span></a>
+      <a class="item" href="#"><b>Rút gọn: The students who were selected for the trip were excited.</b><span class="meta"><span class="tag tag-pen">Trong vở</span>Ngữ pháp 2.1</span></a>
+      <a class="item" href="#"><b>Audio 6, chỗ trống 4: "the ______ of the museum"</b><span class="meta"><span class="tag tag-plain">Chưa có</span>Listening</span></a>
+      <a class="item" href="#"><b>Twins: Questions 20–26, câu 21</b><span class="meta"><span class="tag tag-plain">Chưa có</span>Reading T/F/NG</span></a>
+    </nav>
+
+    <section class="sheet detail" aria-label="Câu đang duyệt">
+      <div class="crumbs"><span class="tag">Reading</span><span>Trắc nghiệm, bài tự soạn số 1</span><span>Passage 1: The city that tried to move less</span></div>
+      <h2>1. In the first paragraph, what does the writer suggest about earlier ideas of urban progress?</h2>
+      <div class="opts" role="radiogroup">
+        <button class="choice"><span class="key">A</span>They were mainly concerned with improving public transport in rural areas.</button>
+        <button class="choice is-picked"><span class="key">B</span>They treated increased movement as a sign of successful development.<span class="tag tag-marker src"><i data-ic="sparkle" class="ic-sm"></i>AI chọn</span></button>
+        <button class="choice"><span class="key">C</span>They solved overcrowding without creating serious new problems.</button>
+        <button class="choice"><span class="key">D</span>They encouraged residents to remain in city centres rather than move outward.</button>
+      </div>
+
+      <div class="context">
+        <h3><i data-ic="file" class="ic-sm"></i>Trong file gốc</h3>
+        <p class="path">Reading/READING_ MULTIPLE CHOICE QUESTIONS (1).docx, khối 38</p>
+        <p class="snip">Không có highlight xanh cho câu này. Học viên để trống. AI đối chiếu với đoạn 1: <span class="green-hl">"For much of the twentieth century, progress in urban areas was measured by movement. A successful city was expected to have wider roads…"</span></p>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary"><i data-ic="check" class="ic-sm"></i>Xác nhận B <span class="kbd">Enter</span></button>
+        <button class="btn btn-line"><i data-ic="edit" class="ic-sm"></i>Chọn đáp án khác <span class="kbd">E</span></button>
+        <button class="btn btn-ghost"><i data-ic="skip" class="ic-sm"></i>Để sau <span class="kbd">S</span></button>
+        <span class="muted">Còn 649 câu</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div data-tabbar="content"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>
