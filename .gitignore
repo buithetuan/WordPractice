@@ -1,0 +1,28 @@
+# Biến môi trường chứa bí mật: không commit
+.env
+.env.local
+.env.*.local
+
+# Tài liệu học tải từ Google Drive (Ielts2026): chỉ để dùng cục bộ
+materials/
+
+# Ghi âm Speaking và ảnh đề Writing của bạn: dữ liệu cá nhân, không commit
+data/
+
+# Phụ thuộc và kết quả build
+node_modules/
+.next/
+target/
+.venv/
+__pycache__/
+*.pyc
+
+# IDE / hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Cache của TypeScript (tsc --incremental)
+*.tsbuildinfo

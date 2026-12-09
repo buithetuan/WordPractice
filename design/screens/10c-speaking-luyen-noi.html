@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Part 2, luyện nói — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .steps { display: flex; align-items: center; gap: 8px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+  .steps span { display: flex; align-items: center; gap: 6px; }
+  .steps .n { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #EEE7D6; font-size: .6875rem; }
+  .steps .done .n { background: var(--ink-2); color: #fff; }
+  .steps .now { color: var(--pen); }
+  .steps .now .n { background: var(--pen); color: #fff; }
+  .steps i.sep { width: 24px; height: 2px; background: var(--line-strong); }
+
+  .wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; width: min(1200px, 100%); margin: 0 auto; padding: 32px; align-items: start; }
+
+  /* Thẻ đề: giống tấm cue card giám khảo đưa */
+  .cue { position: relative; padding: 32px 34px 30px; background: var(--sheet); border-radius: 6px 6px 22px 6px; border: 1px solid var(--line); box-shadow: 0 14px 30px -22px rgba(15, 61, 58, .45); transform: rotate(-.6deg); }
+  .cue::before { content: ""; position: absolute; top: -10px; left: 40px; width: 90px; height: 22px; background: rgba(255, 213, 79, .7); transform: rotate(-3deg); }
+  .cue .lbl { font-size: .8125rem; color: var(--muted); font-weight: 600; }
+  .cue h1 { margin-top: 10px; font-family: var(--font-read); font-weight: 600; font-size: 1.75rem; line-height: 1.3; letter-spacing: -.01em; }
+  .cue .say { margin-top: 18px; font-family: var(--font-read); font-size: 1.0625rem; }
+  .cue ul { margin-top: 8px; display: grid; gap: 6px; font-family: var(--font-read); font-size: 1.0625rem; }
+  .cue li { padding-left: 18px; position: relative; }
+  .cue li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
+  .cue li.explain::before { background: var(--marker); }
+
+  .notes { margin-top: 22px; padding: 16px 22px 14px; border-radius: 16px; background: var(--sheet); border: 1px solid var(--line); }
+  .notes h2 { font-size: .875rem; color: var(--muted); margin-bottom: 4px; }
+  .lined { background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px); }
+  .notes p { font-family: var(--font-hand); font-size: 1.375rem; line-height: 32px; color: var(--ink); }
+
+  .rec { padding: 26px; border-radius: var(--r-xl); background: var(--ink); color: var(--paper); }
+  .rec-top { display: flex; align-items: center; gap: 10px; }
+  .live { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .live .dot { width: 12px; height: 12px; color: #FF6B5E; box-shadow: 0 0 0 4px rgba(255, 107, 94, .25); }
+  .rec-time { margin-left: auto; font-size: 2.25rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .rec-time span { font-size: 1rem; color: rgba(245, 240, 227, .6); font-weight: 600; }
+  .lwave { display: flex; align-items: center; gap: 4px; height: 72px; margin-top: 18px; }
+  .lwave i { flex: 1; border-radius: 3px; background: var(--marker); }
+  .lwave i.q { background: rgba(245, 240, 227, .2); }
+  .rec .bar { margin-top: 14px; background: rgba(255, 255, 255, .15); }
+  .rec .bar > span { background: var(--marker); }
+  .rec-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .rec-actions .btn-line { background: transparent; border-color: rgba(245, 240, 227, .35); color: var(--paper); }
+  .rec-hint { margin-top: 14px; font-size: .8125rem; color: rgba(245, 240, 227, .65); }
+
+  .related { margin-top: 20px; padding: 20px; }
+  .related h2 { font-size: 1rem; }
+  .video { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 12px; }
+  .thumb { position: relative; height: 76px; border-radius: 12px; background: linear-gradient(135deg, #2B5E58, #0F3D3A); display: grid; place-items: center; color: var(--paper); }
+  .thumb .len { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 5px; background: rgba(0, 0, 0, .5); font-size: .6875rem; font-weight: 600; }
+  .video b { display: block; font-size: .9375rem; line-height: 1.35; }
+  .phrases { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+  @media (max-width: 760px) {
+    .steps { display: none; }
+    .wrap { grid-template-columns: 1fr; padding: 20px 14px; gap: 20px; }
+    .cue { padding: 26px 20px 22px; }
+    .cue h1 { font-size: 1.375rem; }
+    .rec { padding: 20px; }
+    .rec-time { font-size: 1.75rem; }
+    .lwave { height: 56px; }
+    .rec-actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="10b-speaking-cau-mau.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Speaking Part 2</b><span>Đề 1, dự đoán quý 3/2026</span></div>
+  <div class="steps">
+    <span class="done"><span class="n"><i data-ic="check" class="ic-sm"></i></span>Chuẩn bị 1 phút</span><i class="sep"></i>
+    <span class="now"><span class="n">2</span>Nói 2 phút</span><i class="sep"></i>
+    <span><span class="n">3</span>Nhận xét</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <article class="cue" aria-label="Đề bài">
+      <span class="lbl">Cue card</span>
+      <h1>Describe a person you only met once recently and want to know more about.</h1>
+      <p class="say">You should say:</p>
+      <ul>
+        <li>who he/she is</li>
+        <li>when you met him/her</li>
+        <li>why you want to know more about him/her</li>
+        <li class="explain">and explain how you feel about him/her.</li>
+      </ul>
+    </article>
+
+    <div class="notes">
+      <h2>Ghi chú lúc chuẩn bị</h2>
+      <div class="lined"><p>anh PM bên khách hàng, gặp ở hội thảo AI</p>
+      <p>tháng trước, ngồi cạnh nhau, nói về chatbot</p>
+      <p>muốn hỏi cách anh ấy làm dự án → hit it off</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rec" aria-label="Đang ghi âm">
+      <div class="rec-top">
+        <span class="live"><span class="dot"></span>Đang ghi âm</span>
+        <span class="rec-time">01:24 <span>/ 02:00</span></span>
+      </div>
+      <div class="lwave" aria-hidden="true">
+        <i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:55%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i><i class="q" style="height:20%"></i>
+      </div>
+      <div class="bar"><span style="width:70%"></span></div>
+      <div class="rec-actions">
+        <button class="btn btn-marker"><i data-ic="pause" class="ic-fill ic-sm"></i>Dừng và gửi chấm</button>
+        <button class="btn btn-line"><i data-ic="replay" class="ic-sm"></i>Ghi lại</button>
+      </div>
+      <p class="rec-hint">Hết 2 phút sẽ tự dừng. Có thể trả lời bằng chữ nếu không tiện nói.</p>
+    </div>
+
+    <section class="sheet related" aria-labelledby="rel-h">
+      <h2 id="rel-h">Ý tưởng cho chủ đề này</h2>
+      <div class="video">
+        <div class="thumb"><i data-ic="play" class="ic-fill ic-lg"></i><span class="len">11:19</span></div>
+        <div><b>5 Differences Between Crushing &amp; Falling in Love</b><span class="xs muted">Video trong kho Speaking</span></div>
+      </div>
+      <div class="phrases">
+        <span class="tag">strike up a conversation</span><span class="tag">hit it off</span><span class="tag">first impression</span><span class="tag">keep in touch</span>
+      </div>
+    </section>
+  </section>
+</div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả Reading — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 28px 32px; }
+  .score { display: flex; align-items: baseline; gap: 6px; }
+  .score strong { font-size: 3.5rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+  .score span { font-size: 1.25rem; color: var(--muted); font-weight: 600; }
+  .sum-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .sum-facts div { display: grid; }
+  .sum-facts b { font-size: 1.0625rem; }
+  .sum-facts span { font-size: .8125rem; color: var(--muted); }
+  .dots { display: flex; gap: 6px; margin-top: 14px; }
+  .dots i { width: 26px; height: 8px; border-radius: 4px; background: var(--ok); }
+  .dots i.x { background: var(--pen); }
+
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+  .review { padding: 8px; }
+  .rv { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; }
+  .rv + .rv { border-top: 1px dashed var(--line); }
+  .rv .no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 700; font-size: .8125rem; background: var(--ok-soft); color: var(--ok); }
+  .rv.x .no { background: var(--pen-soft); color: var(--pen); }
+  .rv p { font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv .ans { font-size: .8125rem; font-weight: 600; text-align: right; white-space: nowrap; }
+  .rv.open { background: var(--paper); border: 1.5px solid var(--ink); }
+  .rv.open + .rv { border-top-color: transparent; }
+  .rv.open p { white-space: normal; }
+  .detail { grid-column: 2 / -1; display: grid; gap: 12px; padding-top: 4px; }
+  .compare { display: flex; flex-wrap: wrap; gap: 8px; }
+  .why { font-size: .9375rem; line-height: 1.6; }
+  .past { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1.5px dashed #E3A69C; }
+  .past .hand { color: var(--pen); font-size: 1.25rem; line-height: 1; }
+
+  .evidence { padding: 28px 32px; }
+  .evidence h2 { font-size: 1.0625rem; display: flex; align-items: center; gap: 10px; }
+  .evidence .para { margin-top: 14px; font-family: var(--font-read); font-size: 1.0625rem; line-height: 1.8; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: .8125rem; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 18px; height: 10px; border-radius: 2px; }
+
+  .vocab { margin-top: 24px; }
+  .vocab-head { display: flex; align-items: center; gap: 12px; padding: 22px 28px 12px; }
+  .vtable { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .vtable th { text-align: left; font-size: .8125rem; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .vtable td { padding: 12px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  .vtable tr:last-child td { border-bottom: 0; }
+  .vtable td:first-child, .vtable th:first-child { padding-left: 28px; }
+  .vtable td:last-child, .vtable th:last-child { padding-right: 28px; text-align: right; }
+  .vtable .w { font-weight: 700; color: var(--ink); }
+  .vtable .ex { font-family: var(--font-read); color: var(--muted); font-size: .9375rem; }
+
+  @media (max-width: 760px) {
+    .summary { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+    .summary .btns { display: flex; gap: 8px; }
+    .summary .btns .btn { flex: 1; }
+    .result { grid-template-columns: 1fr; }
+    .evidence { padding: 20px; order: 2; }
+    .rv { padding: 12px 8px; }
+    .rv .ans { display: none; }
+    .rv.open .ans { display: block; }
+    .vtable .ex, .vtable th:nth-child(3), .vtable td:nth-child(3) { display: none; }
+    .vtable td:first-child, .vtable th:first-child { padding-left: 16px; }
+    .vtable td:last-child, .vtable th:last-child { padding-right: 16px; }
+    .vocab-head { padding: 18px 16px 8px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="roadmap"></div>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <p class="muted small">Reading T/F/NG, bài tự soạn số 1</p>
+      <h1>Smart Machines in the Classroom</h1>
+    </div>
+  </div>
+
+  <section class="sheet summary" aria-label="Tổng kết">
+    <div class="score"><strong>7</strong><span>/10 câu đúng</span></div>
+    <div>
+      <div class="sum-facts">
+        <div><b>17:48</b><span>thời gian làm</span></div>
+        <div><b>★★<span style="color:var(--line-strong)">★</span></b><span>đạt 2 sao</span></div>
+        <div><b>Lần 2</b><span>lần trước 5/10</span></div>
+      </div>
+      <div class="dots" aria-label="Đúng sai từng câu"><i class="x"></i><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i></div>
+    </div>
+    <div class="btns row">
+      <button class="btn btn-line">Làm lại</button>
+      <button class="btn btn-primary">Bài tiếp theo</button>
+    </div>
+  </section>
+
+  <div class="result">
+    <section class="sheet review" aria-label="Xem lại từng câu">
+      <div class="rv x open">
+        <span class="no">1</span>
+        <p>The law known as GDPR in the European Union allows AI software to gather information about a student's emotional condition.</p>
+        <span class="ans">Bạn: TRUE</span>
+        <div class="detail">
+          <div class="compare">
+            <span class="tag tag-pen">Bạn chọn TRUE</span>
+            <span class="tag tag-ok">Đáp án FALSE</span>
+            <span class="tag tag-plain"><i data-ic="check" class="ic-sm"></i>Đáp án đã xác nhận</span>
+          </div>
+          <p class="why">Đoạn C nói GDPR được lập ra để <b>bảo vệ</b> thông tin số, còn việc thu thập cảm xúc là do các công cụ AI làm lén. Câu hỏi nói luật <b>cho phép</b> thu thập, ngược với bài.</p>
+          <p class="xs muted"><i data-ic="sparkle" class="ic-sm"></i> Giải thích do AI gợi ý, chưa duyệt.</p>
+          <div class="past"><span class="small muted">Bài làm trong vở:</span><span class="hand">F</span><span class="small muted">khớp với đáp án</span></div>
+        </div>
+      </div>
+      <div class="rv"><span class="no">2</span><p>AI tools used in French and German schools collected sensitive emotional data without…</p><span class="ans">TRUE</span></div>
+      <div class="rv"><span class="no">3</span><p>Dr. Alistair Finch has studied the use of AI to create detailed digital profiles…</p><span class="ans">NOT GIVEN</span></div>
+      <div class="rv"><span class="no">4</span><p>The digital profiles created by AI systems could have a harmful effect on students…</p><span class="ans">NOT GIVEN</span></div>
+      <div class="rv"><span class="no">5</span><p>The study of the automated essay-scoring engine in the United States showed…</p><span class="ans">TRUE</span></div>
+      <div class="rv x"><span class="no">6</span><p>AI recommendation software in India encouraged more female students to enter…</p><span class="ans" style="color:var(--pen)">NG, đúng là FALSE</span></div>
+      <div class="rv"><span class="no">7</span><p>The stepwells constructed in Rajasthan represent a form of technology…</p><span class="ans">NOT GIVEN</span></div>
+    </section>
+
+    <section class="sheet evidence" aria-label="Bằng chứng trong bài">
+      <h2><span class="tag">Đoạn C</span>Bằng chứng cho câu 1</h2>
+      <p class="para">One of the greatest worries, which has been raised by privacy advocates, concerns the collection of personal data. In the European Union, a law known as <span class="ev">GDPR was designed to protect people's digital information</span>. However, recent reports have revealed that some AI tools used in schools in <span class="hl">France and Germany have been secretly collecting data about students' emotional states</span>.</p>
+      <div class="legend">
+        <span><i style="background:var(--ok-soft); box-shadow: inset 0 -2px 0 var(--ok)"></i>Câu chứa đáp án</span>
+        <span><i style="background:var(--marker)"></i>Chỗ bạn đã highlight</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="sheet vocab" aria-labelledby="voc-h">
+    <div class="vocab-head">
+      <h2 id="voc-h" style="font-size:1.125rem">Từ vựng của bài</h2><span class="muted small">12 từ</span>
+      <span class="spacer"></span>
+      <button class="btn btn-line btn-sm"><i data-ic="plus" class="ic-sm"></i>Thêm cả 12 từ vào ôn tập</button>
+    </div>
+    <table class="vtable">
+      <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span class="w">oversight</span><br><span class="xs muted">/ˈəʊvəsaɪt/ n.</span></td><td>sự giám sát</td><td class="ex">Schools need clear government oversight of new software.</td><td><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></td></tr>
+        <tr><td><span class="w">undermine</span><br><span class="xs muted">/ˌʌndəˈmaɪn/ v.</span></td><td>làm suy yếu, phá hoại</td><td class="ex">Unfair labels can undermine a child's confidence.</td><td><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></td></tr>
+        <tr><td><span class="w">amplify</span><br><span class="xs muted">/ˈæmplɪfaɪ/ v.</span></td><td>khuếch đại, làm tăng</td><td class="ex">Biased data can amplify existing prejudice.</td><td><span class="tag tag-ok">Đã thêm</span></td></tr>
+        <tr><td><span class="w">vulnerable</span><br><span class="xs muted">/ˈvʌlnərəbl/ adj.</span></td><td>dễ bị tổn thương</td><td class="ex">Young learners are especially vulnerable online.</td><td><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<div data-tabbar="roadmap"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

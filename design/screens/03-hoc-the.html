@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học thẻ — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .segs { display: flex; gap: 4px; width: 240px; }
+  .segs i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .segs i.on { background: var(--ink-2); }
+  .segs i.now { background: var(--marker); }
+
+  .stage { flex: 1; display: grid; justify-items: center; align-content: center; gap: 28px; padding: 40px 24px; }
+  .card { position: relative; width: min(680px, 100%); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 32px 40px 36px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(15, 61, 58, .35); }
+  /* hai thẻ phía sau tạo cảm giác xấp thẻ */
+  .card::before, .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--sheet); border: 1px solid var(--line); z-index: -1; }
+  .card::before { transform: translateY(10px) scale(.97); }
+  .card::after { transform: translateY(20px) scale(.94); opacity: .6; }
+  .card-top { display: flex; align-items: center; gap: 8px; }
+  .word { margin-top: 26px; font-size: 3.25rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: var(--ink); }
+  .ipa { margin-top: 8px; font-size: 1.125rem; color: var(--muted); }
+  .meaning { margin-top: 24px; padding-top: 24px; border-top: 1px dashed var(--line-strong); font-size: 1.625rem; font-weight: 700; }
+  .example { margin-top: 18px; font-family: var(--font-read); font-size: 1.1875rem; line-height: 1.65; }
+  .gloss { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+  .rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(680px, 100%); }
+  .rate button { display: grid; gap: 2px; justify-items: center; padding: 12px 8px 10px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--sheet); }
+  .rate b { font-size: 1rem; }
+  .rate span { font-size: .8125rem; color: var(--muted); }
+  .rate .again { border-color: #E9B4AC; }
+  .rate .again b { color: var(--pen); }
+  .rate .good { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .rate .good span { color: rgba(245, 240, 227, .7); }
+  .rate .kbd { margin-top: 4px; }
+  .rate .good .kbd { background: transparent; color: rgba(245, 240, 227, .8); border-color: rgba(245, 240, 227, .35); }
+
+  .hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: .8125rem; color: var(--muted); }
+  .hints span { display: flex; align-items: center; gap: 6px; }
+
+  @media (max-width: 760px) {
+    .segs { display: none; }
+    .stage { padding: 28px 16px 24px; gap: 22px; align-content: start; }
+    .card { padding: 22px 22px 26px; }
+    .word { font-size: 2.5rem; margin-top: 18px; }
+    .meaning { font-size: 1.375rem; }
+    .example { font-size: 1.0625rem; }
+    .rate { grid-template-columns: repeat(2, 1fr); }
+    .rate .kbd, .hints { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="02-lo-trinh.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Environment, bài 7</b><span>Học thẻ, bước 1 trên 2</span></div>
+  <div class="segs" aria-label="Thẻ 6 trên 11">
+    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <b class="num">6/11</b>
+</header>
+
+<main class="stage">
+  <article class="card" aria-label="Mặt nghĩa của thẻ">
+    <div class="card-top">
+      <span class="tag">danh từ</span>
+      <span class="tag tag-plain">Danh sách 2</span>
+      <span class="spacer"></span>
+      <button class="btn btn-line btn-sm btn-icon" aria-label="Nghe phát âm"><i data-ic="volume" class="ic-sm"></i></button>
+      <button class="btn btn-line btn-sm"><i data-ic="plus" class="ic-sm"></i>Ôn tập</button>
+    </div>
+    <p class="word">deforestation</p>
+    <p class="ipa">/diːˌfɒrɪˈsteɪʃən/</p>
+    <p class="meaning">Phá rừng</p>
+    <p class="example"><span class="hl">Deforestation</span> accounts for 15% of global greenhouse gas emissions.</p>
+    <div class="gloss">
+      <span class="tag tag-plain">account for: chiếm</span>
+      <span class="tag tag-plain">emission: khí thải</span>
+    </div>
+  </article>
+
+  <div class="rate" role="group" aria-label="Bạn nhớ từ này thế nào?">
+    <button class="again"><b>Chưa nhớ</b><span>gặp lại sau 1 phút</span><span class="kbd">1</span></button>
+    <button><b>Khó</b><span>sau 10 phút</span><span class="kbd">2</span></button>
+    <button class="good"><b>Nhớ</b><span>sau 1 ngày</span><span class="kbd">3</span></button>
+    <button><b>Dễ</b><span>sau 4 ngày</span><span class="kbd">4</span></button>
+  </div>
+
+  <div class="hints">
+    <span><span class="kbd">Space</span> lật thẻ</span>
+    <span><span class="kbd">A</span> nghe phát âm</span>
+    <span><span class="kbd">←</span><span class="kbd">→</span> thẻ trước, thẻ sau</span>
+    <span><span class="kbd">S</span> thêm vào ôn tập</span>
+  </div>
+</main>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

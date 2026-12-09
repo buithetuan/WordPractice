@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình từ vựng — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .road { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 24px; }
+  .topics { padding: 8px; }
+  .topic { display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; }
+  .topic[aria-current="true"] { background: var(--ink); color: var(--paper); }
+  .topic[aria-current="true"] .bar { background: rgba(255, 255, 255, .2); }
+  .topic[aria-current="true"] .bar > span { background: var(--marker); }
+  .topic[aria-current="true"] .muted { color: rgba(245, 240, 227, .7); }
+  .topic-top { display: flex; gap: 8px; align-items: baseline; }
+  .topic b { font-size: .9375rem; }
+  .topic .pct { margin-left: auto; white-space: nowrap; font-size: .8125rem; font-weight: 600; }
+  .topics hr { margin: 8px 12px; }
+
+  .main-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; padding: 28px; }
+  .main-head h1 { font-size: 2rem; }
+  .facts { display: flex; gap: 28px; margin-top: 14px; }
+  .facts div { display: grid; }
+  .facts strong { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .facts span { font-size: .8125rem; color: var(--muted); }
+  .head-actions { margin-left: auto; display: flex; gap: 10px; }
+
+  .group-title { display: flex; gap: 10px; align-items: baseline; padding: 20px 28px 8px; }
+  .group-title h2 { font-size: 1rem; }
+  .lessons { padding: 0 16px 12px; }
+  .lesson { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 12px; border-radius: 14px; }
+  .lesson + .lesson { border-top: 1px dashed var(--line); }
+  .lesson .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line-strong); font-weight: 700; color: var(--muted); }
+  .lesson.done .n { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+  .lesson.current { background: var(--marker-soft); border-top-color: transparent; }
+  .lesson.current + .lesson { border-top-color: transparent; }
+  .lesson.current .n { border-color: var(--ink); color: var(--ink); background: var(--marker); }
+  .lesson b { display: block; }
+  .lesson .words { font-size: .875rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lesson .score { font-size: .8125rem; color: var(--muted); text-align: right; min-width: 92px; }
+
+  @media (max-width: 760px) {
+    .road { grid-template-columns: 1fr; margin-top: 16px; }
+    .topics { display: flex; gap: 8px; overflow-x: auto; padding: 6px; }
+    .topics hr { display: none; }
+    .topic { min-width: 200px; }
+    .main-head { padding: 20px; }
+    .head-actions { margin-left: 0; width: 100%; }
+    .head-actions .btn { flex: 1; }
+    .group-title { padding: 16px 20px 6px; }
+    .lessons { padding: 0 8px 8px; }
+    .lesson { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; }
+    .lesson .n { width: 34px; height: 34px; }
+    .lesson .score { display: none; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="roadmap"></div>
+
+<main class="page">
+  <div class="tabs" role="tablist" aria-label="Mảng học">
+    <a role="tab" aria-selected="true" href="#"><i data-ic="book" class="ic-sm"></i>Từ vựng</a>
+    <a role="tab" href="#"><i data-ic="grammar" class="ic-sm"></i>Ngữ pháp</a>
+    <a role="tab" href="#"><i data-ic="reading" class="ic-sm"></i>Reading</a>
+    <a role="tab" href="#"><i data-ic="writing" class="ic-sm"></i>Writing</a>
+    <a role="tab" href="#"><i data-ic="listening" class="ic-sm"></i>Listening</a>
+    <a role="tab" href="#"><i data-ic="mic" class="ic-sm"></i>Speaking</a>
+  </div>
+
+  <div class="road">
+    <nav class="sheet topics" aria-label="Chủ đề">
+      <a class="topic" href="#" aria-current="true">
+        <div class="topic-top"><b>Environment</b><span class="pct">6/11</span></div>
+        <div class="bar"><span style="width:55%"></span></div>
+        <span class="xs muted">128 từ</span>
+      </a>
+      <a class="topic" href="#">
+        <div class="topic-top"><b>Technology</b><span class="pct">2/9</span></div>
+        <div class="bar"><span style="width:22%"></span></div>
+        <span class="xs muted">107 từ, chưa có phiên âm</span>
+      </a>
+      <a class="topic" href="#">
+        <div class="topic-top"><b>Urbanisation, Cities &amp; Transport</b><span class="pct">0/8</span></div>
+        <div class="bar"><span style="width:0"></span></div>
+        <span class="xs muted">95 từ và collocation</span>
+      </a>
+      <a class="topic" href="#">
+        <div class="topic-top"><b>Education, Learning &amp; School Life</b><span class="pct">0/16</span></div>
+        <div class="bar"><span style="width:0"></span></div>
+        <span class="xs muted">164 từ, 28 collocation</span>
+      </a>
+      <hr class="divider">
+      <a class="topic" href="#">
+        <div class="topic-top"><b>Từ vựng Writing Task 2</b><span class="pct">0/18</span></div>
+        <div class="bar"><span style="width:0"></span></div>
+        <span class="xs muted">Environment, Technology, Industry</span>
+      </a>
+      <a class="topic" href="#">
+        <div class="topic-top"><b>Từ vựng theo bài đọc, bài nghe</b><span class="pct">9 bộ</span></div>
+        <span class="xs muted">Tự thêm khi bạn làm xong một bài</span>
+      </a>
+    </nav>
+
+    <section class="sheet">
+      <div class="main-head">
+        <div>
+          <h1>Environment</h1>
+          <p class="muted" style="margin-top:6px">128 từ chia thành 3 danh sách, lấy từ tài liệu Vocabulary 1.</p>
+          <div class="facts">
+            <div><strong>6/11</strong><span>bài đã xong</span></div>
+            <div><strong>14/33</strong><span>sao</span></div>
+            <div><strong>9</strong><span>thẻ đến hạn ôn</span></div>
+          </div>
+        </div>
+        <div class="head-actions">
+          <a class="btn btn-line" href="03-hoc-the.html">Xem cả 128 thẻ</a>
+          <a class="btn btn-primary" href="03-hoc-the.html">Học tiếp bài 7</a>
+        </div>
+      </div>
+      <hr class="divider">
+
+      <div class="group-title"><h2>Danh sách 1</h2><span class="xs muted">Bài 1 đến 4, 44 từ</span></div>
+      <ol class="lessons">
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 1</b><span class="words">acid rain, biodiversity, climate change, contamination…</span></div><span class="stars">★★★</span><span class="score">100% lần cuối</span></li>
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 2</b><span class="words">fossil fuels, greenhouse effect, habitat, landfill…</span></div><span class="stars">★★<span class="off">★</span></span><span class="score">83% lần cuối</span></li>
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 3</b><span class="words">pollutant, renewable energy, sewage, toxic waste…</span></div><span class="stars">★★<span class="off">★</span></span><span class="score">91% lần cuối</span></li>
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 4</b><span class="words">conserve, deplete, dispose of, emit, preserve…</span></div><span class="stars">★<span class="off">★★</span></span><span class="score">67% lần cuối</span></li>
+      </ol>
+
+      <div class="group-title"><h2>Danh sách 2</h2><span class="xs muted">Bài 5 đến 8, 42 từ</span></div>
+      <ol class="lessons">
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 5</b><span class="words">carbon footprint, ecological, endangered species…</span></div><span class="stars">★★★</span><span class="score">100% lần cuối</span></li>
+        <li class="lesson done"><span class="n"><i data-ic="check" class="ic-sm"></i></span><div><b>Bài 6</b><span class="words">mitigate, sustainable, irreversible, overexploit…</span></div><span class="stars">★★★</span><span class="score">92% lần cuối</span></li>
+        <li class="lesson current"><span class="n">7</span><div><b>Bài 7</b><span class="words">contaminant, deforestation, desertification, flood…</span></div><a class="btn btn-primary btn-sm" href="03-hoc-the.html">Học tiếp</a><span class="score">Đã học 5/11 thẻ</span></li>
+        <li class="lesson"><span class="n">8</span><div><b>Bài 8</b><span class="words">wildlife, wetland, global warming, ozone layer…</span></div><span class="stars"><span class="off">★★★</span></span><span class="score">Chưa học</span></li>
+      </ol>
+
+      <div class="group-title"><h2>Danh sách 3</h2><span class="xs muted">Danh từ, tính từ, động từ, 42 từ</span></div>
+      <ol class="lessons">
+        <li class="lesson"><span class="n">9</span><div><b>Bài 9: Danh từ</b><span class="words">conservation, depletion, emission, scarcity…</span></div><span class="stars"><span class="off">★★★</span></span><span class="score">Chưa học</span></li>
+        <li class="lesson"><span class="n">10</span><div><b>Bài 10: Tính từ</b><span class="words">eco-friendly, hazardous, biodegradable…</span></div><span class="stars"><span class="off">★★★</span></span><span class="score">Chưa học</span></li>
+        <li class="lesson"><span class="n">11</span><div><b>Bài 11: Động từ</b><span class="words">contaminate, degrade, recycle, replenish…</span></div><span class="stars"><span class="off">★★★</span></span><span class="score">Chưa học</span></li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<div data-tabbar="roadmap"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

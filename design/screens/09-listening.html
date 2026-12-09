@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening nghe chép — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .wrap { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; width: min(1200px, 100%); margin: 0 auto; padding: 28px 32px 40px; align-items: start; }
+
+  .player { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: center; padding: 18px 22px; border-radius: var(--r-lg); background: var(--ink); color: var(--paper); }
+  .play { grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--marker); color: var(--ink); }
+  .wave { display: flex; align-items: center; gap: 3px; height: 40px; }
+  .wave i { flex: 1; border-radius: 2px; background: rgba(245, 240, 227, .3); }
+  .wave i.on { background: var(--marker); }
+  .wave i.seg-start { box-shadow: -3px 0 0 var(--ink), -5px 0 0 rgba(245, 240, 227, .5); }
+  .pctl { display: flex; align-items: center; gap: 8px; font-size: .8125rem; }
+  .pctl .time { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; margin-right: auto; }
+  .pctl button { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; color: var(--paper); background: rgba(255, 255, 255, .1); font-weight: 500; }
+  .pctl button[aria-pressed="true"] { background: var(--paper); color: var(--ink); font-weight: 700; }
+  .pctl .kbd { background: transparent; color: rgba(245, 240, 227, .75); border-color: rgba(245, 240, 227, .3); min-width: 18px; height: 18px; }
+
+  .script { margin-top: 20px; padding: 28px 32px; }
+  .script h1 { font-size: 1.5rem; }
+  .lines { margin-top: 20px; display: grid; gap: 14px; font-family: var(--font-read); font-size: 1.0625rem; line-height: 2.1; }
+  .line { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .who { font: 600 .8125rem/2.6 var(--font-ui); color: var(--muted); }
+  .line.playing { background: var(--marker-soft); margin: 0 -14px; padding: 0 14px; border-radius: 12px; }
+  .gap { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 6px; margin: 0 2px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--paper); font: 600 .9375rem/1 var(--font-ui); vertical-align: middle; }
+  .gap .pos { display: grid; place-items: center; min-width: 26px; height: 20px; padding: 0 5px; border-radius: 5px; background: #E6DDC9; font-size: .6875rem; font-weight: 700; color: var(--muted); }
+  .gap.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .gap.bad { border-color: var(--pen); background: var(--pen-soft); color: var(--pen); }
+  .gap.bad s { opacity: .8; }
+  .gap.bad .ins { font-size: 1.15rem; }
+  .gap.now { border-color: var(--ink); background: var(--sheet); box-shadow: 0 0 0 2px var(--ink); color: var(--text); min-width: 140px; }
+  .gap.now .caret { width: 2px; height: 18px; background: var(--ink); }
+  .gap.empty { min-width: 120px; }
+
+  .side { display: grid; gap: 16px; }
+  .side .sheet { padding: 20px; }
+  .side h2 { font-size: 1rem; }
+  .stat { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+  .stat strong { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
+  .words { margin-top: 10px; display: grid; }
+  .words li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: .875rem; }
+  .words li:first-child { border-top: 0; }
+  .words b { color: var(--ink); }
+  .words span { grid-column: 1; color: var(--muted); }
+  .words button { grid-row: span 2; align-self: center; }
+
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; padding: 12px; gap: 16px; }
+    .player { grid-template-columns: auto minmax(0, 1fr); padding: 14px; gap: 8px 12px; }
+    .play { width: 48px; height: 48px; }
+    .pctl .kbd, .pctl .lbl { display: none; }
+    .script { padding: 18px 16px; }
+    .line { grid-template-columns: 1fr; gap: 0; }
+    .who { line-height: 1.6; }
+    .line.playing { margin: 0 -8px; padding: 4px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="focusbar">
+  <a class="btn btn-ghost btn-sm" href="02-lo-trinh.html"><i data-ic="x" class="ic-sm"></i><span class="hide-m">Thoát</span></a>
+  <div class="title"><b>Audio 1: Health club customer research</b><span>Listening, nghe chép điền từ</span></div>
+  <b class="num">4/20 chỗ trống</b>
+  <button class="btn btn-primary btn-sm hide-m">Kiểm tra hết</button>
+</header>
+
+<div class="wrap">
+  <main>
+    <section class="player" aria-label="Trình phát">
+      <button class="play" aria-label="Tạm dừng"><i data-ic="pause" class="ic-fill ic-lg"></i></button>
+      <div class="wave" aria-hidden="true">
+        <i class="on" style="height:30%"></i><i class="on" style="height:55%"></i><i class="on" style="height:40%"></i><i class="on" style="height:70%"></i><i class="on" style="height:50%"></i><i class="on" style="height:85%"></i><i class="on" style="height:45%"></i><i class="on" style="height:60%"></i><i class="on" style="height:35%"></i><i class="on" style="height:75%"></i><i class="on seg-start" style="height:50%"></i><i class="on" style="height:90%"></i><i class="on" style="height:65%"></i><i class="on" style="height:40%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:75%"></i><i style="height:45%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i>
+      </div>
+      <div class="pctl">
+        <span class="time">01:12 / 04:36</span>
+        <button><i data-ic="replay" class="ic-sm"></i><span class="lbl">Nghe lại câu</span> <span class="kbd">R</span></button>
+        <button>0.75×</button><button aria-pressed="true">1×</button><button>1.25×</button>
+      </div>
+    </section>
+
+    <section class="sheet script" aria-label="Bài nghe">
+      <h1>Health club customer research</h1>
+      <p class="muted small" style="margin-top:6px">Nghe và gõ từ còn thiếu. Nhãn nhỏ cho biết loại từ cần điền. Bấm Tab để sang chỗ trống kế tiếp.</p>
+      <div class="lines">
+        <div class="line"><span class="who">Man</span><p>Oh, excuse me, I wonder if you'd have the time to <span class="gap ok"><span class="pos">V</span>take part in</span> some market research?</p></div>
+        <div class="line"><span class="who">Woman</span><p>Umm… What's it about?</p></div>
+        <div class="line"><span class="who">Man</span><p>About this club and your <span class="gap ok"><span class="pos">N</span>experiences</span> and opinions about being a member. It'll take less than five minutes.</p></div>
+        <div class="line"><span class="who">Woman</span><p>Oh… OK then… as long as it's <span class="gap ok"><span class="pos">N/adj</span>quick</span>.</p></div>
+        <div class="line"><span class="who">Man</span><p>Great, thanks… And what do you <span class="gap bad"><span class="pos">V</span><s>do for living</s> <span class="ins">do for a living</span></span>?</p></div>
+        <div class="line playing"><span class="who">Woman</span><p>Well, I'm an accountant but I'm between jobs at the moment.</p></div>
+        <div class="line"><span class="who">Man</span><p>I understand, but that's the job I'll put down on the <span class="gap now"><span class="pos">N</span>fo<span class="caret"></span></span>. And would you mind my asking which age group you fall into? Below thirty, thirty-one to fifty and <span class="gap empty"><span class="pos">số</span></span>?</p></div>
+        <div class="line"><span class="who">Man</span><p>Great, thanks. And which type of <span class="gap empty"><span class="pos">N</span></span> do you have?</p></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <section class="sheet">
+      <h2>Tiến độ bài</h2>
+      <div class="stat"><strong>3/4</strong><span class="muted small">chỗ đã điền đúng</span></div>
+      <div class="bar" style="margin-top:10px"><span style="width:15%"></span></div>
+      <p class="small muted" style="margin-top:10px">Sai 1 chỗ: thiếu mạo từ "a".</p>
+    </section>
+    <section class="sheet">
+      <div class="row"><h2>Từ vựng của bài</h2><span class="spacer"></span><span class="xs muted">18 từ</span></div>
+      <ul class="words">
+        <li><b>take part in</b><span>tham gia</span><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></li>
+        <li><b>market research</b><span>nghiên cứu thị trường</span><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></li>
+        <li><b>do for a living</b><span>làm nghề gì để sống</span><span class="tag tag-ok" style="grid-column:2;grid-row:1 / span 2;align-self:center">Đã thêm</span></li>
+        <li><b>membership</b><span>tư cách hội viên</span><button class="btn btn-ghost btn-sm btn-icon" aria-label="Thêm vào ôn tập"><i data-ic="plus" class="ic-sm"></i></button></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

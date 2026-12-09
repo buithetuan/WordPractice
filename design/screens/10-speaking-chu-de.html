@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking — chủ đề — WordPractice</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .sp-head { display: flex; align-items: flex-end; gap: 16px; margin: 24px 0 20px; flex-wrap: wrap; }
+  .sp-head h1 { font-size: 2rem; }
+  .sp-head p { margin-top: 6px; color: var(--muted); }
+  .set-pick { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px 0 16px; border-radius: var(--r-md); border: 1.5px solid var(--line-strong); background: var(--sheet); font-weight: 600; }
+  .set-pick small { color: var(--muted); font-weight: 500; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  .layout > * { min-width: 0; }
+
+  .filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--sheet); font-size: .8125rem; font-weight: 600; color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip b { font-weight: 700; }
+  .search { display: flex; align-items: center; gap: 8px; height: 36px; margin-left: auto; padding: 0 12px; min-width: 220px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--sheet); color: var(--muted); font-size: .875rem; }
+
+  .group + .group { margin-top: 22px; }
+  .group-h { display: flex; align-items: baseline; gap: 10px; margin: 0 4px 8px; }
+  .group-h h2 { font-size: 1.0625rem; }
+  .group-h span { font-size: .8125rem; color: var(--muted); }
+
+  .topics { padding: 6px; }
+  .tp { display: grid; grid-template-columns: 34px minmax(0, 1fr) 150px 150px 24px; align-items: center; gap: 14px; padding: 12px 12px; border-radius: 14px; }
+  .tp + .tp { border-top: 1px dashed var(--line); }
+  .tp:hover { background: #FBF6E8; }
+  .tp .no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #EEE7D6; font-weight: 700; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tp.has .no { background: var(--ink-soft); color: var(--ink); }
+  .tp .name b { display: block; font-size: 1rem; font-weight: 600; }
+  .tp .name span { font-size: .8125rem; color: var(--muted); }
+  .tp .cov { display: grid; gap: 6px; font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tp .cov b { color: var(--ink); }
+  .tp .state { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tp .go { color: var(--line-strong); }
+  .more { display: flex; justify-content: center; padding: 12px; font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+
+  .aside { display: grid; gap: 16px; }
+  .aside .sheet { padding: 20px; }
+  .aside h3 { font-size: 1rem; }
+  .stat { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .stat b { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .875rem; }
+  .aside .bar { margin-top: 10px; }
+  .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .split div { padding: 10px; border-radius: 12px; background: #F6F0E1; }
+  .split b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .split span { font-size: .75rem; color: var(--muted); }
+  .profile p { margin-top: 10px; font-family: var(--font-read); font-size: .9375rem; line-height: 1.6; }
+  .profile .warn { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--pen-soft); color: var(--pen); font-size: .8125rem; font-weight: 600; }
+  .profile .btn { margin-top: 14px; width: 100%; }
+  .video-row { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+  .thumb { display: grid; place-items: center; width: 64px; height: 44px; flex: none; border-radius: 10px; background: linear-gradient(135deg, #2B5E58, #0F3D3A); color: var(--paper); }
+  .video-row b { display: block; font-size: .875rem; line-height: 1.3; font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .aside { order: -1; }
+    .aside .vids { display: none; }
+    .sp-head { margin-top: 18px; }
+    .search { min-width: 0; width: 100%; margin-left: 0; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .filters .tabs { flex: none; }
+    .filters .search { display: none; }
+    .tp { grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 10px; }
+    .tp .cov { grid-column: 2; grid-row: 2; }
+    .tp .state { grid-column: 2; grid-row: 3; justify-content: flex-start; }
+    .tp .go { grid-column: 3; grid-row: 1 / span 3; }
+  }
+</style>
+</head>
+<body>
+<div data-topbar="roadmap"></div>
+
+<main class="page">
+  <div class="tabs" role="tablist" aria-label="Mảng học">
+    <a role="tab" href="02-lo-trinh.html"><i data-ic="book" class="ic-sm"></i>Từ vựng</a>
+    <a role="tab" href="#"><i data-ic="grammar" class="ic-sm"></i>Ngữ pháp</a>
+    <a role="tab" href="#"><i data-ic="reading" class="ic-sm"></i>Reading</a>
+    <a role="tab" href="#"><i data-ic="writing" class="ic-sm"></i>Writing</a>
+    <a role="tab" href="#"><i data-ic="listening" class="ic-sm"></i>Listening</a>
+    <a role="tab" aria-selected="true" href="#"><i data-ic="mic" class="ic-sm"></i>Speaking</a>
+  </div>
+
+  <div class="sp-head">
+    <div>
+      <h1>Speaking</h1>
+      <p>Chọn một chủ đề để xem câu hỏi và câu trả lời mẫu của bạn.</p>
+    </div>
+    <span class="spacer"></span>
+    <button class="set-pick" aria-haspopup="listbox">Dự đoán quý 3/2026 <small>tháng 9–12</small><i data-ic="down" class="ic-sm"></i></button>
+  </div>
+
+  <div class="layout">
+    <section>
+      <div class="filters">
+        <div class="tabs" role="tablist" aria-label="Phần thi">
+          <button role="tab" aria-selected="true">Part 1</button>
+          <button role="tab">Part 2 và 3</button>
+        </div>
+        <button class="chip" aria-pressed="true">Tất cả</button>
+        <button class="chip" aria-pressed="false">Chưa có mẫu <b>28</b></button>
+        <button class="chip" aria-pressed="false">Cần xác nhận <b>14</b></button>
+        <button class="chip" aria-pressed="false">Chưa luyện <b>43</b></button>
+        <label class="search"><i data-ic="search" class="ic-sm"></i>Tìm chủ đề</label>
+      </div>
+
+      <div class="group">
+        <div class="group-h"><h2>Khung bắt buộc</h2><span>Luôn được hỏi đầu tiên</span></div>
+        <div class="sheet topics">
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">1</span>
+            <span class="name"><b>Where you live now</b><span>Luyện hôm qua</span></span>
+            <span class="cov"><span><b>10/10</b> câu có mẫu</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">1 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">2</span>
+            <span class="name"><b>Work / Study</b><span>Luyện hôm qua</span></span>
+            <span class="cov"><span><b>12/12</b> câu có mẫu</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">2 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-h"><h2>Chủ đề</h2><span>44 chủ đề, giám khảo chọn 2–3</span></div>
+        <div class="sheet topics">
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">1</span>
+            <span class="name"><b>Computers / Tablets</b><span>Luyện hôm qua</span></span>
+            <span class="cov"><span><b>3/3</b> câu, +1 mở rộng</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">1 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">2</span>
+            <span class="name"><b>Collecting things</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>3/3</b> câu</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">1 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">3</span>
+            <span class="name"><b>Street market</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>3/3</b> câu, +2 mở rộng</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-ok">Đủ mẫu</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html" aria-current="true">
+            <span class="no">4</span>
+            <span class="name"><b>Travelling</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>5/5</b> câu, +4 mở rộng</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">3 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">5</span>
+            <span class="name"><b>Paper / Writing letters</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>4/4</b> câu</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-ok">Đủ mẫu</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">9</span>
+            <span class="name"><b>Advertisements</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>4/4</b> câu, +2 mở rộng</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-marker">AI đề xuất</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp" href="10b-speaking-cau-mau.html">
+            <span class="no">10</span>
+            <span class="name"><b>Secondary school</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>0/3</b> câu có mẫu</span><span class="bar"><span style="width:0"></span></span></span>
+            <span class="state"><span class="tag tag-plain">Chưa có mẫu</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp" href="10b-speaking-cau-mau.html">
+            <span class="no">11</span>
+            <span class="name"><b>Rubbish / Recycling</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>0/4</b> câu có mẫu</span><span class="bar"><span style="width:0"></span></span></span>
+            <span class="state"><span class="tag tag-plain">Chưa có mẫu</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp has" href="10b-speaking-cau-mau.html">
+            <span class="no">18</span>
+            <span class="name"><b>Cars / Driving</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>6/6</b> câu, +2 mở rộng</span><span class="bar"><span style="width:100%"></span></span></span>
+            <span class="state"><span class="tag tag-pen">1 cần xác nhận</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="tp" href="10b-speaking-cau-mau.html">
+            <span class="no">19</span>
+            <span class="name"><b>Websites</b><span>Chưa luyện</span></span>
+            <span class="cov"><span><b>0/2</b> câu có mẫu</span><span class="bar"><span style="width:0"></span></span></span>
+            <span class="state"><span class="tag tag-plain">Chưa có mẫu</span></span>
+            <i data-ic="chevron" class="go"></i>
+          </a>
+          <a class="more" href="#">Xem 34 chủ đề còn lại</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="aside">
+      <section class="sheet" aria-labelledby="cov-h">
+        <h3 id="cov-h">Câu mẫu của bộ đề</h3>
+        <div class="stat"><b>84</b><span>/ 558 câu có mẫu</span></div>
+        <div class="bar"><span style="width:15%"></span></div>
+        <div class="split">
+          <div><b>84</b><span>Part 1</span></div>
+          <div><b>0</b><span>Part 2</span></div>
+          <div><b>0</b><span>Part 3</span></div>
+        </div>
+        <button class="btn btn-marker btn-sm" style="margin-top:16px;width:100%"><i data-ic="sparkle" class="ic-sm"></i>Viết mẫu cho chủ đề còn thiếu</button>
+      </section>
+
+      <section class="sheet profile" aria-labelledby="pf-h">
+        <h3 id="pf-h">Hồ sơ dùng để viết mẫu</h3>
+        <p>Sinh ra và lớn lên ở Hà Nội, sống cùng gia đình trong nhà riêng. Developer, đã tốt nghiệp ngành AI ở FPT University.</p>
+        <div class="warn"><i data-ic="flag" class="ic-sm"></i><span>14 chi tiết do AI đoán, chưa xác nhận. Sửa trước khi học thuộc.</span></div>
+        <a class="btn btn-line btn-sm" href="#">Xem và xác nhận hồ sơ</a>
+      </section>
+
+      <section class="sheet vids" aria-labelledby="v-h">
+        <h3 id="v-h">Video ý tưởng</h3>
+        <div class="video-row"><span class="thumb"><i data-ic="play" class="ic-fill ic-sm"></i></span><div><b>5 Differences Between Crushing &amp; Falling in Love</b><span class="xs muted">11:19</span></div></div>
+        <div class="video-row"><span class="thumb"><i data-ic="play" class="ic-fill ic-sm"></i></span><div><b>The history of marriage</b><span class="xs muted">18:30</span></div></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div data-tabbar="roadmap"></div>
+<script src="../assets/shell.js"></script>
+</body>
+</html>
